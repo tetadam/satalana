@@ -71,6 +71,24 @@ const DATOS = {
         {fase: "Jornada 7", rival: "Los Jays FC", escudo: "los-jays", gf: 4, gc: 2, goles: {nassim: 2, hamit: 1, ibra: 1}, mvp: "nassim"}
       ]}
   ],
+  // Clasificación de la liga, en el orden oficial. Partidos jugados y puntos se calculan solos.
+  // Cada equipo: [nombre, archivo del escudo en img/rivales o null, ganados, empatados, perdidos, goles a favor, goles en contra]
+  clasificacion: {
+    nombre: "Liga social", grupo: "2.ª División, Grupo 1", fecha: "2026-12-22",
+    equipos: [
+      ["Brasil", null, 4, 1, 1, 23, 11],
+      ["Satalana", null, 4, 0, 0, 15, 5],
+      ["Schalke Te Meto 04", null, 3, 1, 1, 20, 13],
+      ["Los Jays-Tacosino", "los-jays", 3, 0, 2, 14, 13],
+      ["Gladiadores del Bar FC", null, 1, 3, 1, 9, 10],
+      ["Shishi FC", null, 1, 3, 2, 19, 21],
+      ["Drink Team", null, 2, 0, 3, 14, 16],
+      ["Colme Leyendas", "colme-leyendas", 2, 0, 4, 18, 25],
+      ["Amazones FC", "amazones", 1, 2, 3, 9, 16],
+      ["Finitos de Córdoba", "finitos", 1, 1, 3, 18, 22],
+      ["Mastur Team", null, 1, 1, 3, 13, 20]
+    ]
+  },
   // Plantilla actual: ids de los que siguen. El resto sale como antiguo jugador.
   actuales: ["adam", "asad", "nassim", "munim", "ibra", "anas", "reda", "isma", "saife", "hamit", "mimet", "sohaib"],
   jugadores: [

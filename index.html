@@ -6,7 +6,7 @@
 <link rel="icon" href="img/escudo-mini.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
-<link rel="stylesheet" href="estilos.css?v=ff1f1846">
+<link rel="stylesheet" href="estilos.css?v=24179a0a">
 <script>
 // Movimiento solo si el visitante no ha pedido reducirlo; si algo falla, se enseña todo sin animar
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -45,9 +45,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   <div class="halo" aria-hidden="true"></div>
   <img class="leon" src="img/leon.webp" width="712" height="750" fetchpriority="high" alt="Escudo del equipo: un león negro con corona sobre una estrella rosa">
   <h1 data-equipo></h1>
-  <div class="pie"><p id="resumen"></p><dl id="cifras"></dl></div>
+  <div class="pie"><div><a id="puesto" href="#liga"></a><p id="resumen"></p></div><dl id="cifras"></dl></div>
 </section>
 <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+
+<section id="liga"><div class="ancho">
+  <h2>Así va la liga</h2><p class="intro" id="ligaResumen"></p>
+  <div class="tarjeta"><table id="ligaTabla"></table></div><p class="nota" id="ligaFecha"></p>
+</div></section>
 
 <section id="torneos"><div class="ancho">
   <h2>Hasta dónde llegamos</h2><p class="intro">Todas las competiciones, de la más antigua a la más reciente.</p>
@@ -96,5 +101,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </main>
 <footer><div class="ancho"><strong data-equipo></strong><span>Hecha por tete (Adam)</span><a href="https://www.instagram.com/satalana.cf/">Instagram</a><a href="#inicio">Volver arriba</a></div></footer>
 <dialog id="ficha" aria-labelledby="fichaNombre"></dialog>
-<script src="datos.js?v=88a3d1c9"></script><script src="app.js?v=c7f28d01"></script>
+<script src="datos.js?v=b1d79f44"></script><script src="app.js?v=dfcaec7a"></script>
 </body></html>

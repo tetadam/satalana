@@ -8,7 +8,8 @@ const RONDAS = ['Fase de grupos', 'Cuartos', 'Semifinal', 'Final', 'Campeones'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 // El orden de datos.js es el orden de la web; partidos y jugadores son opcionales
 const torneos = DATOS.torneos.map(t => ({ partidos: [], jugadores: [], ...t }));
-const cuando = t => { if (t.temporada) return `Temporada ${t.temporada}`; const [a, m, d] = t.fecha.split('-'); return `${+d} de ${MESES[m - 1]} de ${a}`; };
+const dia = fecha => { const [a, m, d] = fecha.split('-'); return `${+d} de ${MESES[m - 1]} de ${a}`; };
+const cuando = t => t.temporada ? `Temporada ${t.temporada}` : dia(t.fecha);
 const anio = t => t.temporada || t.fecha.slice(0, 4);
 const inicio = t => t.fecha.slice(0, 4);
 const nivel = t => RONDAS.indexOf(t.ronda);
@@ -86,6 +87,22 @@ $('#recorrido').innerHTML = torneos.map((t, i) => {
 $('#listaResultados').innerHTML = torneos.filter(t => t.partidos.length).reverse().map(t => `<section class="bloque" aria-label="${esc(t.nombre)} ${esc(anio(t))}">
   <h3>${esc(t.nombre)} <span>${esc(anio(t))}</span></h3><p>${esc(resultado(t))}${t.aplazadas ? `. Aplazadas: ${esc(t.aplazadas)}` : ''}</p>
   <ul class="partidos">${t.partidos.map(marcador).join('')}</ul></section>`).join('');
+// Clasificación de la liga: se omite si datos.js no la trae
+const liga = DATOS.clasificacion;
+$('#liga').hidden = $('#puesto').hidden = !liga;
+if (liga) {
+  const filas = liga.equipos.map(([nombre, escudo, g, e, p, gf, gc], i) => ({ puesto: i + 1, nombre, escudo, g, e, p, gf, gc, j: g + e + p, pts: 3 * g + e, propio: nombre.toUpperCase() === equipo.nombre }));
+  const yo = filas.find(f => f.propio), lider = filas[0], puntos = n => plural(n, 'punto', 'puntos');
+  if (yo) {
+    const menos = lider.j - yo.j;
+    $('#puesto').innerHTML = `<b>${yo.puesto}.º</b><span>en la ${esc(liga.nombre)}, con ${puntos(yo.pts)}</span>`;
+    $('#ligaResumen').textContent = yo === lider ? `Vamos primeros, con ${puntos(yo.pts)}.` : `Vamos ${yo.puesto}.º, ${yo.pts === lider.pts ? 'empatados a puntos con el líder' : `a ${puntos(lider.pts - yo.pts)} del líder`}${menos > 0 ? ` y con ${plural(menos, 'partido', 'partidos')} menos` : ''}.`;
+  } else $('#puesto').hidden = true;
+  $('#ligaTabla').innerHTML = `<caption>${esc(liga.nombre)}, ${esc(liga.grupo)}</caption>
+    <thead><tr><th><abbr title="Puesto">#</abbr></th><th>Equipo</th>${[['Jugados', 'J'], ['Ganados', 'G'], ['Empatados', 'E'], ['Perdidos', 'P'], ['Goles a favor', 'GF'], ['Goles en contra', 'GC'], ['Puntos', 'Pts']].map(([t, c]) => `<th${c.length === 2 ? ' class="ancha"' : ''}><abbr title="${t}">${c}</abbr></th>`).join('')}</tr></thead>
+    <tbody>${filas.map(f => `<tr${f.propio ? ' class="propio"' : ''}><td>${f.puesto}</td><td><span>${f.propio ? '<img src="img/leon.webp" width="712" height="750" alt="">' : f.escudo ? `<img src="img/rivales/${esc(f.escudo)}.webp" width="192" height="192" loading="lazy" alt="">` : escudoVacio}${esc(f.nombre)}</span></td><td>${f.j}</td><td>${f.g}</td><td>${f.e}</td><td>${f.p}</td><td class="ancha">${f.gf}</td><td class="ancha">${f.gc}</td><td><b>${f.pts}</b></td></tr>`).join('')}</tbody>`;
+  $('#ligaFecha').textContent = `Actualizada el ${dia(liga.fecha)}.`;
+}
 function abrirTorneo(t) {
   $('#ficha').innerHTML = `<h3 id="fichaNombre">${esc(t.nombre)}</h3><p>${esc(cuando(t))}. ${esc(resultado(t))}.</p>${detalle(t)}<button id="cerrar">Cerrar</button>`;
   abrir();
@@ -186,7 +203,7 @@ if (raiz.classList.contains('mov')) {
     e.target.classList.add('ve');
     if (e.target.id === 'cifras') e.target.querySelectorAll('dd').forEach(contar);
   }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('h2, .intro, .bloque > h3, #listaResultados .partido, #recorrido > li, .filtros, #jugadores, #fieles > li, figure, .apoyos li, #cifras').forEach(e => { e.classList.add('sube'); vista.observe(e); });
+  document.querySelectorAll('h2, .intro, .tarjeta, .bloque > h3, #listaResultados .partido, #recorrido > li, .filtros, #jugadores, #fieles > li, figure, .apoyos li, #cifras').forEach(e => { e.classList.add('sube'); vista.observe(e); });
 
   // Capas que se mueven con la página: el león, el lema y la barra de avance
   const lema = $('.lema'), tarjetas = [...document.querySelectorAll('#recorrido > li')];
