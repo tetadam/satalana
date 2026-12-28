@@ -33,8 +33,9 @@ const papel = j => j.cargo && j.posicion ? `${j.cargo} y ${j.posicion.toLowerCas
 const LINEAS = ['Portero', 'Defensa', 'Central', 'Lateral', 'Mediocentro', 'Extremo', 'Delantero'];
 const linea = j => (LINEAS.indexOf(j.posicion) + 1) || 99;
 const enTorneos = n => plural(n, 'torneo', 'torneos');
-// Camiseta de espaldas: nombre y dorsal o, si no se sabe el dorsal, una estrella como la del escudo
-const camiseta = j => `<svg viewBox="0 0 200 220" aria-hidden="true"${!j.activo ? ' class="ex"' : j.posicion === 'Portero' ? ' class="portero"' : ''}><use href="#camiseta"/><text class="nom" x="100" y="72" text-anchor="middle" style="font-size:${Math.min(26, 185 / j.nombre.length)}px">${esc(j.nombre.toUpperCase())}</text>${j.dorsal != null ? `<text class="num" x="100" y="152" text-anchor="middle">${esc(j.dorsal)}</text>` : '<path class="estrella" d="m100 90 9 27h28l-23 17 9 27-23-17-23 17 9-27-23-17h28Z"/>'}</svg>`;
+// Los antiguos llevan la primera camiseta, vista de frente; los actuales, la oficial de espaldas con nombre
+// y dorsal (o una estrella si no se sabe el dorsal)
+const camiseta = j => !j.activo ? '<svg viewBox="0 0 200 220" aria-hidden="true"><use href="#antigua"/></svg>' : `<svg viewBox="0 0 200 220" aria-hidden="true"${j.posicion === 'Portero' ? ' class="portero"' : ''}><use href="#camiseta"/><text class="nom" x="100" y="72" text-anchor="middle" style="font-size:${Math.min(26, 185 / j.nombre.length)}px">${esc(j.nombre.toUpperCase())}</text>${j.dorsal != null ? `<text class="num" x="100" y="152" text-anchor="middle">${esc(j.dorsal)}</text>` : '<path class="estrella" d="m100 90 9 27h28l-23 17 9 27-23-17-23 17 9-27-23-17h28Z"/>'}</svg>`;
 
 // Portada
 document.querySelectorAll('[data-equipo]').forEach(e => e.textContent = equipo.nombre);
