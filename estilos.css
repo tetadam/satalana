@@ -47,6 +47,8 @@ ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--linea)}
 input{border:1px solid var(--ink);border-radius:0;background:var(--bg);padding:0 14px;flex:0 1 280px}
 #jugadores{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:28px 16px}
 .jug{align-self:start;border:0;background:none;padding:0;text-align:center}.jug svg{display:block;width:min(100%,170px);margin:0 auto 6px}.jug .num,.cab .num{font-size:78px;fill:#150a10}.jug .nom,.cab .nom,.estrella{fill:#150a10}.jug:hover b{text-decoration:underline}.jug b,.jug small{display:block}.jug small{color:var(--suave);font-size:14px}
+/* Portero: el mismo modelo en azul oscuro con los detalles en rosa */
+.portero{--tela:#1c2c6e;--cuello:var(--rosa)}.jug .portero text,.cab .portero text{fill:var(--rosa)}
 .ex{--tela:#b9a3ae;--cuello:#5e4a54}
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,6vw,80px);margin:28px 0 48px}
 .barra{display:flex;height:76px;margin-bottom:10px}.barra span{display:grid;place-items:center;font:800 32px "Saira Condensed",sans-serif;padding:0}
