@@ -76,7 +76,7 @@ const DATOS = {
   clasificacion: {
     nombre: "Liga social", grupo: "2.ª División, Grupo 1", fecha: "2026-12-22",
     equipos: [
-      ["Brasil", null, 4, 1, 1, 23, 11],
+      ["Brasil", "brasil", 4, 1, 1, 23, 11],
       ["Satalana", null, 4, 0, 0, 15, 5],
       ["Schalke Te Meto 04", "schalke-te-meto", 3, 1, 1, 20, 13],
       ["Los Jays-Tacosino", "los-jays", 3, 0, 2, 14, 13],
