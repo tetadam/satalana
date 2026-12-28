@@ -21,6 +21,7 @@ const NOMBRE = { g: 'Victoria', e: 'Empate', p: 'Derrota' };
 const golesDe = (ps, id) => suma(ps, p => p.goles?.[id] || 0);
 const mvpsDe = (ps, id) => ps.filter(p => p.mvp === id).length;
 const conGoleadores = t => t.partidos.some(p => p.goles);
+const conMvp = t => t.partidos.some(p => p.mvp);
 const balance = ps => Object.fromEntries(['g', 'e', 'p'].map(k => [k, ps.filter(p => signo(p) === k).length]));
 
 const fichas = jugadores.map(j => {
@@ -97,8 +98,8 @@ function abrirFicha(id) {
   const j = porId[id], con = j.goles || j.mvp;
   $('#ficha').innerHTML = `<div class="cab">${camiseta(j)}<div><h3 id="fichaNombre">${esc(j.nombre)}</h3><p>${papel(j) ? `${esc(papel(j))}. ` : ''}${j.activo ? 'En la plantilla actual' : 'Antiguo jugador'}. ${enTorneos(j.torneos)}, ${esc(j.etapa)}.</p></div></div>
     <table><thead><tr><th>Torneo</th>${con ? '<th>Goles</th><th>MVP</th>' : '<th>Resultado</th>'}</tr></thead><tbody>
-    ${j.hist.map(({ t, goles, mvp }) => `<tr><td>${esc(t.nombre)}<small>${esc(anio(t))}${con ? `, ${esc(resultado(t).toLowerCase())}` : ''}</small></td>${con ? (conGoleadores(t) ? [goles, mvp] : ['–', '–']).map(n => `<td>${n}</td>`).join('') : `<td>${esc(resultado(t))}</td>`}</tr>`).join('')}
-    ${con ? `<tr><th>Total</th><th>${j.goles}</th><th>${j.mvp}</th></tr>` : ''}</tbody></table>${con && j.hist.some(h => !conGoleadores(h.t)) ? '<p class="nota">Un guion (–) indica que no tenemos apuntados los goleadores de ese torneo.</p>' : ''}<button id="cerrar">Cerrar</button>`;
+    ${j.hist.map(({ t, goles, mvp }) => `<tr><td>${esc(t.nombre)}<small>${esc(anio(t))}${con ? `, ${esc(resultado(t).toLowerCase())}` : ''}</small></td>${con ? [conGoleadores(t) ? goles : '–', conMvp(t) ? mvp : '–'].map(n => `<td>${n}</td>`).join('') : `<td>${esc(resultado(t))}</td>`}</tr>`).join('')}
+    ${con ? `<tr><th>Total</th><th>${j.goles}</th><th>${j.mvp}</th></tr>` : ''}</tbody></table>${con && j.hist.some(h => !conGoleadores(h.t) || !conMvp(h.t)) ? '<p class="nota">Un guion (–) indica que no tenemos ese dato del torneo.</p>' : ''}<button id="cerrar">Cerrar</button>`;
   abrir();
 }
 

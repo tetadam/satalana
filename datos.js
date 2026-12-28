@@ -14,7 +14,13 @@ const DATOS = {
   equipo: { nombre: "SATALANA" },
   torneos: [
     {nombre: "Torrija League - Polvorón Cup", fecha: "2023-12-23", ronda: "Cuartos",
-      jugadores: ["izan", "asad", "nassim", "rubio", "chicho", "bili", "cham", "primo-cham", "susu", "matesanz", "alex-saiz", "sohaib", "ayoub-m", "mohitas"]},
+      jugadores: ["izan", "asad", "nassim", "rubio", "chicho", "bili", "cham", "primo-cham", "susu", "matesanz", "alex-saiz", "sohaib", "ayoub-m", "mohitas"],
+      partidos: [
+        {fase: "Jornada 1", rival: "Racing de Carriazo", escudo: "racing-carriazo", gf: 1, gc: 1, goles: {susu: 1}},
+        {fase: "Jornada 2", rival: "Castizos FC", escudo: "castizos", gf: 3, gc: 4, goles: {"ayoub-m": 1, asad: 1, mohitas: 1}},
+        {fase: "Jornada 3", rival: "Cebrix FC", escudo: "cebrix", gf: 7, gc: 1, goles: {susu: 3, "ayoub-m": 2, asad: 1, nassim: 1}},
+        {fase: "Cuartos", rival: "Equipo Élite", escudo: "equipo-elite", gf: 3, gc: 4}
+      ]},
     {nombre: "Torneo de la Sierra", fecha: "2024-12-07", ronda: "Final",
       jugadores: ["adam", "asad", "ayoub-m", "genderson", "nassim", "sohaib", "adam-mt", "ibra", "hamit"],
       partidos: [
