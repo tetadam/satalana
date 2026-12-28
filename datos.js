@@ -14,15 +14,15 @@ const DATOS = {
   equipo: { nombre: "SATALANA" },
   torneos: [
     {nombre: "Torrija League - Polvorón Cup", fecha: "2023-12-23", ronda: "Cuartos",
-      jugadores: ["izan", "asad", "nassim", "rubio", "chicho", "bili", "cham", "primo-cham", "susu", "matesanz", "alex-saiz", "sohaib", "ayoub-m", "mohitas"],
+      jugadores: ["izan", "asad", "nassim", "rubio", "chicho", "bili", "cham", "primo-cham", "susu", "matesanz", "alex-saiz", "sohaib", "ayoub-elh", "mohitas"],
       partidos: [
         {fase: "Jornada 1", rival: "Racing de Carriazo", escudo: "racing-carriazo", gf: 1, gc: 1, goles: {susu: 1}},
-        {fase: "Jornada 2", rival: "Castizos FC", escudo: "castizos", gf: 3, gc: 4, goles: {"ayoub-m": 1, asad: 1, mohitas: 1}},
-        {fase: "Jornada 3", rival: "Cebrix FC", escudo: "cebrix", gf: 7, gc: 1, goles: {susu: 3, "ayoub-m": 2, asad: 1, nassim: 1}},
+        {fase: "Jornada 2", rival: "Castizos FC", escudo: "castizos", gf: 3, gc: 4, goles: {"ayoub-elh": 1, asad: 1, mohitas: 1}},
+        {fase: "Jornada 3", rival: "Cebrix FC", escudo: "cebrix", gf: 7, gc: 1, goles: {susu: 3, "ayoub-elh": 2, asad: 1, nassim: 1}},
         {fase: "Cuartos", rival: "Equipo Élite", escudo: "equipo-elite", gf: 3, gc: 4}
       ]},
     {nombre: "Torneo de la Sierra", fecha: "2024-12-07", ronda: "Final",
-      jugadores: ["adam", "asad", "ayoub-m", "genderson", "nassim", "sohaib", "adam-mt", "ibra", "hamit"],
+      jugadores: ["adam", "asad", "ayoub-elh", "genderson", "nassim", "sohaib", "adam-mt", "ibra", "hamit"],
       partidos: [
         {fase: "Primer partido", gf: 2, gc: 0},
         {fase: "Semifinal", gf: 2, gc: 2, penaltis: [3, 2]},
@@ -37,7 +37,7 @@ const DATOS = {
         {fase: "Cuarto partido", gf: 0, gc: 3}
       ]},
     {nombre: "Torrija League - Polvorón Cup", fecha: "2025-12-26", ronda: "Cuartos",
-      jugadores: ["adam", "asad", "anas", "mohitas", "iker", "ibra", "nassim", "ayoub-m", "munim", "yago", "ayoub-c"],
+      jugadores: ["adam", "asad", "anas", "mohitas", "iker", "ibra", "nassim", "ayoub-elh", "munim", "yago", "ayoub-mn"],
       partidos: [
         {fase: "Fase de grupos", rival: "UD Domingueros", escudo: "domingueros", gf: 2, gc: 2, penaltis: [1, 3]},
         {fase: "Fase de grupos", rival: "Castizos FC", escudo: "castizos", gf: 3, gc: 3, penaltis: "perdido"},
@@ -104,7 +104,7 @@ const DATOS = {
     {id: "matesanz", nombre: "Matesanz"},
     {id: "alex-saiz", nombre: "Álex Saiz"},
     {id: "sohaib", nombre: "Sohaib", dorsal: 7, posicion: "Defensa"},
-    {id: "ayoub-m", nombre: "Ayoub M"},
+    {id: "ayoub-elh", nombre: "Ayoub Elh"},
     {id: "mohitas", nombre: "Mohitas"},
     {id: "adam", nombre: "Adam", dorsal: 99, posicion: "Portero"},
     {id: "genderson", nombre: "Genderson"},
@@ -117,7 +117,7 @@ const DATOS = {
     {id: "edy", nombre: "Edy"},
     {id: "iker", nombre: "Iker"},
     {id: "yago", nombre: "Yago"},
-    {id: "ayoub-c", nombre: "Ayoub C"},
+    {id: "ayoub-mn", nombre: "Ayoub Mn"},
     {id: "reda", nombre: "Reda", dorsal: 42, posicion: "Extremo"},
     {id: "saife", nombre: "Saife", dorsal: 6, posicion: "Mediocentro"},
     {id: "junior", nombre: "Junior"},
