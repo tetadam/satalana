@@ -2,11 +2,18 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>SATALANA, club de fútbol</title>
 <meta name="claude:search" content="Web de un equipo de fútbol amateur con su historial de torneos y ligas y la ronda a la que llegó en cada uno, quién ha jugado cada torneo, la plantilla actual, los antiguos jugadores y la equipación oficial. Se abre un torneo o un jugador para ver su detalle. Diseño rosa y negro con el escudo de un león coronado. Página de club, palmarés, plantilla.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="img/escudo-mini.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Condensed:wght@600;800&display=swap">
-<link rel="stylesheet" href="estilos.css?v=f3d2e650">
-</head><body>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="estilos.css?v=f1e9d113">
+<script>
+// Movimiento solo si el visitante no ha pedido reducirlo; si algo falla, se enseña todo sin animar
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('mov');
+  setTimeout(() => window.movimientoListo || document.documentElement.classList.remove('mov'), 4000);
+}
+</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <clipPath id="corte"><path d="M70 14 28 34 4 88l34 17 14-24v131h96V81l14 24 34-17-24-54-42-20c-8 15-52 15-60 0Z"/></clipPath>
   <symbol id="camiseta" viewBox="0 0 200 220"><g clip-path="url(#corte)">
@@ -29,14 +36,17 @@
 </defs></svg>
 
 <p id="aviso" hidden>Datos de ejemplo: los torneos, jugadores y resultados que ves todavía no son los del equipo.</p>
-<header><nav><a class="marca" href="#inicio"><img src="img/escudo-mini.jpg" width="44" height="44" alt=""><span data-equipo></span></a>
-<div class="enlaces"><a href="#torneos">Torneos</a><a href="#plantilla">Plantilla</a><a href="#estadisticas">Números</a><a href="#equipacion">Equipación</a></div></nav></header>
+<header><nav><a class="marca" href="#inicio" aria-label="Inicio"><img src="img/leon.webp" width="712" height="750" alt=""></a>
+<div class="enlaces"><a href="#torneos">Torneos</a><a href="#plantilla">Plantilla</a><a href="#estadisticas">Números</a><a href="#equipacion">Camisetas</a></div></nav></header>
 
 <main>
-<section class="portada" id="inicio"><div class="ancho">
-  <div><h1 data-equipo></h1><p id="resumen"></p><dl id="cifras"></dl></div>
-  <img class="escudo" src="img/escudo.jpg" width="824" height="824" alt="Escudo del equipo: un león negro con corona sobre una estrella rosa">
-</div></section>
+<section class="portada" id="inicio">
+  <div class="halo" aria-hidden="true"></div>
+  <img class="leon" src="img/leon.webp" width="712" height="750" fetchpriority="high" alt="Escudo del equipo: un león negro con corona sobre una estrella rosa">
+  <h1 data-equipo></h1>
+  <div class="pie"><p id="resumen"></p><dl id="cifras"></dl></div>
+</section>
+<div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
 
 <section id="torneos"><div class="ancho">
   <h2>Hasta dónde llegamos</h2><p class="intro">Todas las competiciones, de la más antigua a la más reciente.</p>
@@ -52,7 +62,7 @@
 
 <section id="estadisticas"><div class="ancho">
   <h2>Los números del equipo</h2>
-  <h3 style="margin-top:20px">Los que más torneos han jugado</h3><ul id="fieles"></ul>
+  <h3>Los que más torneos han jugado</h3><ul id="fieles"></ul>
   <div class="dos" id="conPartidos"><div><h3>Balance de partidos</h3><div id="balance"></div></div><div><h3>Récords</h3><dl id="records"></dl></div></div>
   <div id="conGoles"><h3>Clasificación de jugadores</h3><p class="intro">Pulsa una cabecera para ordenar. La media son los goles por partido.</p>
   <div class="scroll"><table id="tabla"><thead></thead><tbody></tbody></table></div></div>
@@ -68,9 +78,9 @@
   </div>
   <p class="insta"><a href="https://www.instagram.com/satalana.cf/">Síguenos en Instagram: @satalana.cf</a></p>
 </div></section>
-<section class="lema"><p>Satalana somos todos</p></section>
+<section class="lema"><p><span>Satalana</span> <span>somos todos</span></p></section>
 </main>
 <footer><div class="ancho"><strong data-equipo></strong><span>Hecha por tete (Adam)</span><a href="#inicio">Volver arriba</a></div></footer>
 <dialog id="ficha" aria-labelledby="fichaNombre"></dialog>
-<script src="datos.js?v=c1a9bcbc"></script><script src="app.js?v=6876dde3"></script>
+<script src="datos.js?v=c1a9bcbc"></script><script src="app.js?v=3fc7bb46"></script>
 </body></html>

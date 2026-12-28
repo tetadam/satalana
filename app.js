@@ -46,6 +46,8 @@ const goles = suma(partidos, p => p.gf);
 $('#cifras').innerHTML = [['Competiciones', torneos.length], [veces('Campeones') === 1 ? 'Título' : 'Títulos', veces('Campeones')], [veces('Final') === 1 ? 'Final' : 'Finales', veces('Final')], ['Jugadores', jugadores.length], ['Goles', goles]]
   .filter(c => c[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 
+$('#cinta').innerHTML = `<span>${'<b>Satalana somos todos</b><i>★</i>'.repeat(6)}</span>`.repeat(2);
+
 // Torneos
 function detalle(t) {
   const b = balance(t.partidos);
@@ -58,7 +60,7 @@ function detalle(t) {
 const destacado = torneos.reduce((m, t) => nivel(t) >= nivel(m) ? t : m, torneos[0]);
 $('#recorrido').innerHTML = torneos.map((t, i) => {
   const n = nivel(t), cuantos = Object.keys(t.jugadores).length;
-  return `<li class="${t === destacado ? 'top' : n < 0 ? 'vivo' : ''}">
+  return `<li style="--i:${i}" class="${t === destacado ? 'top' : n < 0 ? 'vivo' : ''}">
     <p class="cuando">${esc(cuando(t))}</p><h3>${esc(t.nombre)}</h3>
     <strong>${esc(resultado(t))}</strong>
     ${n < 0 ? '' : `<div class="camino" style="--p:${n * 25}%" aria-hidden="true">${RONDAS.map((r, k) => `<i class="${k < n ? 'si' : k === n ? 'fin' : ''}"></i>`).join('')}</div><p class="extremos" aria-hidden="true"><span>Grupos</span><span>Título</span></p>`}
@@ -78,7 +80,7 @@ function pintarPlantilla() {
   document.querySelectorAll('#estado button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filtro));
   const lista = fichas.filter(j => (filtro === 'todos' || j.activo === (filtro === 'actuales')) && sinTildes(j.nombre).includes(q))
     .sort((a, b) => b.activo - a.activo || linea(a) - linea(b) || b.torneos - a.torneos);
-  $('#jugadores').innerHTML = lista.map(j => `<button class="jug" data-j="${esc(j.id)}">${camiseta(j)}<b>${esc(j.nombre)}</b><small>${enTorneos(j.torneos)}</small><small>${esc(papel(j))}</small></button>`).join('') || '<p>No hay ningún jugador con ese nombre en este grupo.</p>';
+  $('#jugadores').innerHTML = lista.map((j, i) => `<button class="jug" style="--i:${Math.min(i, 11)}" data-j="${esc(j.id)}">${camiseta(j)}<b>${esc(j.nombre)}</b><small>${esc(papel(j) || (j.activo ? 'Jugador' : 'Antiguo'))}</small><em>${enTorneos(j.torneos)}</em></button>`).join('') || '<p>No hay ningún jugador con ese nombre en este grupo.</p>';
 }
 function abrirFicha(id) {
   const j = porId[id];
@@ -91,7 +93,7 @@ function abrirFicha(id) {
 
 // Estadísticas
 const fieles = [...fichas].sort((a, b) => b.torneos - a.torneos).filter(f => f.torneos > 2);
-$('#fieles').innerHTML = fieles.map(f => `<li><button class="fiel" data-j="${esc(f.id)}"><span>${esc(f.nombre)}</span><i><b style="width:${100 * f.torneos / torneos.length}%">${f.torneos}</b></i></button></li>`).join('');
+$('#fieles').innerHTML = fieles.map(f => `<li><button class="fiel" data-j="${esc(f.id)}"><span>${esc(f.nombre)}</span><i><b style="--w:${100 * f.torneos / torneos.length}%">${f.torneos}</b></i></button></li>`).join('');
 $('#conPartidos').hidden = !partidos.length;
 $('#conGoles').hidden = !fichas.some(f => f.pj);
 const total = balance(partidos);
@@ -122,12 +124,12 @@ document.addEventListener('click', e => {
   if (e.target.id === 'ficha' || e.target.id === 'cerrar') return $('#ficha').close();
   const d = e.target.closest('button')?.dataset;
   if (!d) return;
-  if (d.f) { filtro = d.f; pintarPlantilla(); }
+  if (d.f) { filtro = d.f; $('#jugadores').classList.remove('quieto'); pintarPlantilla(); }
   if (d.t) abrirTorneo(torneos[d.t]);
   if (d.j) abrirFicha(d.j);
   if (d.o) { sentido = d.o === orden ? -sentido : d.o === 'nombre' ? 1 : -1; orden = d.o; pintarTabla(); }
 });
-$('#buscar').addEventListener('input', pintarPlantilla);
+$('#buscar').addEventListener('input', () => { $('#jugadores').classList.add('quieto'); pintarPlantilla(); });
 
 // Al publicarse una versión nueva, se conserva lo que el visitante tenía elegido
 const hot = window.claude?.hot;
@@ -137,4 +139,71 @@ function iniciar(d) {
   pintarPlantilla(); pintarTabla();
 }
 hot?.ready ? hot.ready(iniciar) : iniciar(hot?.data);
+
+// Movimiento
+const raiz = document.documentElement;
+if (raiz.classList.contains('mov')) {
+  // El título entra letra a letra (el lector de pantalla lee el nombre entero)
+  const h1 = $('h1');
+  h1.setAttribute('aria-label', equipo.nombre);
+  h1.innerHTML = [...equipo.nombre].map((l, i) => `<span aria-hidden="true" style="--i:${i}">${esc(l)}</span>`).join('');
+
+  // Cada bloque aparece al llegar a él, una sola vez
+  const contar = dd => {
+    const fin = +dd.textContent, t0 = performance.now();
+    const paso = t => { const p = Math.min(1, (t - t0) / 1100); dd.textContent = Math.round(fin * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  };
+  const vista = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    vista.unobserve(e.target);
+    e.target.classList.add('ve');
+    if (e.target.id === 'cifras') e.target.querySelectorAll('dd').forEach(contar);
+  }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('h2, .intro, #recorrido > li, .filtros, #jugadores, #fieles > li, figure, .insta, #cifras').forEach(e => { e.classList.add('sube'); vista.observe(e); });
+
+  // Capas que se mueven con la página: el león, el lema y la barra de avance
+  const lema = $('.lema'), tarjetas = [...document.querySelectorAll('#recorrido > li')];
+  let pedido = 0;
+  const mover = () => {
+    pedido = 0;
+    const alto = innerHeight, y = scrollY;
+    raiz.style.setProperty('--avance', y / Math.max(1, raiz.scrollHeight - alto));
+    if (y < alto * 1.2) raiz.style.setProperty('--y', y / alto);
+    const r = lema.getBoundingClientRect();
+    if (r.top < alto && r.bottom > 0) lema.style.setProperty('--l', Math.max(0, Math.min(1, (alto - r.top) / Math.min(alto * .75, r.height + 40))));
+    // En el móvil las tarjetas se apilan: la de debajo se encoge cuando la siguiente la tapa
+    if (innerWidth <= 640) tarjetas.forEach((t, i) => {
+      const s = tarjetas[i + 1];
+      if (!s) return;
+      const tapa = 1 - Math.max(0, Math.min(1, (s.getBoundingClientRect().top - t.getBoundingClientRect().top) / t.offsetHeight));
+      t.style.setProperty('--tapa', tapa.toFixed(3));
+    });
+  };
+  addEventListener('scroll', () => { pedido ||= requestAnimationFrame(mover); }, { passive: true });
+  addEventListener('resize', mover);
+  mover();
+
+  // Con ratón, las tarjetas y los carteles se inclinan hacia el puntero
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('pointermove', e => {
+    const c = e.target.closest('#recorrido > li, .percha, .jug');
+    document.querySelectorAll('[data-inclina]').forEach(x => { if (x !== c) { x.removeAttribute('data-inclina'); x.style.removeProperty('--rx'); x.style.removeProperty('--ry'); } });
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.dataset.inclina = '';
+    c.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - .5) * 10}deg`);
+    c.style.setProperty('--rx', `${(.5 - (e.clientY - r.top) / r.height) * 10}deg`);
+  });
+}
+window.movimientoListo = true;
+
+// El menú marca la sección en la que estás
+const enlaces = [...document.querySelectorAll('.enlaces a')];
+if ('IntersectionObserver' in window) {
+  const donde = new IntersectionObserver(es => es.forEach(e => {
+    const a = enlaces.find(x => x.hash === '#' + e.target.id);
+    if (a) e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('main > section[id]').forEach(x => donde.observe(x));
+}
 }
