@@ -47,9 +47,21 @@ function detalle(t) {
     <div><h3>Partidos</h3>${t.partidos.length ? `<ul>${t.partidos.map(p => `<li class="partido"><span>${esc(p.rival)}<small>${esc(p.fase)}${p.penaltis ? `, ${p.penaltis.map(esc).join('-')} en penaltis` : ''}</small></span><b>${esc(p.gf)}-${esc(p.gc)}</b><span class="${signo(p)}">${NOMBRE[signo(p)]}</span></li>`).join('')}</ul>` : nada}</div>
     <div><h3>Convocados</h3>${quienes.length ? `<ul>${quienes.map(id => { const [, g, a] = t.jugadores[id]; return `<li><button class="enlace" data-j="${esc(id)}"><span>${esc(porId[id].nombre)}</span><span>${[g && plural(g, 'gol', 'goles'), a && plural(a, 'asistencia', 'asistencias')].filter(Boolean).join(', ')}</span></button></li>`; }).join('')}</ul>` : nada}</div></div>`;
 }
-$('#recorrido').innerHTML = torneos.map(t => `<li><div class="fila"><div><h3>${esc(t.nombre)}</h3><p>${esc(cuando(t))}</p></div>
-  ${t.ronda ? `<div class="pasos" role="img" aria-label="${esc(resultado(t))}">${RONDAS.map((r, i) => `<span class="${i === nivel(t) ? 'fin' : i < nivel(t) ? 'si' : ''}">${i === nivel(t) ? resultado(t) : ['Grupos', 'Cuartos', 'Semis', 'Final', 'Título'][i]}</span>`).join('')}</div>` : '<div class="curso">En juego</div>'}</div>
-  ${t.partidos.length || Object.keys(t.jugadores).length ? `<details><summary>Partidos y convocados</summary>${detalle(t)}</details>` : ''}</li>`).join('');
+// El mejor resultado (el más reciente, si hay varios iguales) se destaca
+const destacado = torneos.reduce((m, t) => nivel(t) >= nivel(m) ? t : m, torneos[0]);
+$('#recorrido').innerHTML = torneos.map((t, i) => {
+  const n = nivel(t), datos = t.partidos.length || Object.keys(t.jugadores).length;
+  return `<li class="${t === destacado ? 'top' : n < 0 ? 'vivo' : ''}">
+    <p class="cuando">${esc(cuando(t))}</p><h3>${esc(t.nombre)}</h3>
+    <strong>${esc(resultado(t))}</strong>
+    ${n < 0 ? '' : `<div class="camino" style="--p:${n * 25}%" aria-hidden="true">${RONDAS.map((r, k) => `<i class="${k < n ? 'si' : k === n ? 'fin' : ''}"></i>`).join('')}</div><p class="extremos" aria-hidden="true"><span>Grupos</span><span>Título</span></p>`}
+    ${datos ? `<button data-t="${i}">Ver partidos y convocados</button>` : ''}</li>`;
+}).join('');
+function abrirTorneo(t) {
+  $('#ficha').innerHTML = `<h3 id="fichaNombre">${esc(t.nombre)}</h3><p>${esc(cuando(t))}. ${esc(resultado(t))}.</p>${detalle(t)}<button id="cerrar">Cerrar</button>`;
+  abrir();
+}
+function abrir() { if (!$('#ficha').open) $('#ficha').showModal(); $('#ficha').scrollTop = 0; }
 
 // Plantilla
 let filtro = 'actuales';
@@ -67,7 +79,7 @@ function abrirFicha(id) {
     <table><thead><tr><th>Torneo</th><th>Partidos</th><th>Goles</th><th>Asist.</th></tr></thead><tbody>
     ${j.hist.map(({ t, n }) => `<tr><td>${esc(t.nombre)}<small>${esc(anio(t))}, ${esc(resultado(t).toLowerCase())}</small></td>${n.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}
     <tr><th>Total</th><th>${j.pj}</th><th>${j.goles}</th><th>${j.asist}</th></tr></tbody></table><button id="cerrar">Cerrar</button>`;
-  $('#ficha').showModal();
+  abrir();
 }
 
 // Estadísticas
@@ -100,6 +112,7 @@ document.addEventListener('click', e => {
   const d = e.target.closest('button')?.dataset;
   if (!d) return;
   if (d.f) { filtro = d.f; pintarPlantilla(); }
+  if (d.t) abrirTorneo(torneos[d.t]);
   if (d.j) abrirFicha(d.j);
   if (d.o) { sentido = d.o === orden ? -sentido : d.o === 'nombre' ? 1 : -1; orden = d.o; pintarTabla(); }
 });
