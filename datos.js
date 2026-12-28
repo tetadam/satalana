@@ -39,9 +39,9 @@ const DATOS = {
     {nombre: "Torrija League - Polvorón Cup", fecha: "2025-12-26", ronda: "Cuartos",
       jugadores: ["adam", "asad", "anas", "mohitas", "iker", "ibra", "nassim", "ayoub-m", "munim", "yago", "ayoub-c"],
       partidos: [
-        {fase: "Fase de grupos", rival: "Domingueros", gf: 2, gc: 2, penaltis: [1, 3]},
-        {fase: "Fase de grupos", rival: "Castizos FC", escudo: "castizos", gf: 3, gc: 3, penaltis: "perdido", porConfirmar: true},
-        {fase: "Fase de grupos", rival: "Chavitos FC", escudo: "chavitos", gf: 5, gc: 1, porConfirmar: true},
+        {fase: "Fase de grupos", rival: "UD Domingueros", escudo: "domingueros", gf: 2, gc: 2, penaltis: [1, 3]},
+        {fase: "Fase de grupos", rival: "Castizos FC", escudo: "castizos", gf: 3, gc: 3, penaltis: "perdido"},
+        {fase: "Fase de grupos", rival: "Chavitos FC", escudo: "chavitos", gf: 5, gc: 1},
         {fase: "Cuartos", rival: "Masacre FC", escudo: "masacre", gf: 1, gc: 4}
       ]},
     {nombre: "Torrija League", fecha: "2026-07-21", ronda: "Semifinal",
@@ -59,7 +59,7 @@ const DATOS = {
       partidos: [
         {fase: "Primer partido", rival: "La Pampara FC", escudo: "la-pampara", gf: 2, gc: 3},
         {fase: "Segundo partido", rival: "Red Devils FC", escudo: "red-devils", gf: 1, gc: 2},
-        {fase: "Tercer partido", rival: "Frontón United", escudo: "fronton-united", gf: 10, gc: 7, porConfirmar: true}
+        {fase: "Tercer partido", rival: "Frontón United", escudo: "fronton-united", gf: 10, gc: 7}
       ]},
     {nombre: "Liga social", fecha: "2026", temporada: "26/27", ronda: null,
       jugadores: ["adam", "asad", "nassim", "munim", "ibra", "anas", "reda", "isma", "saife", "hamit", "mimet", "sohaib"],
