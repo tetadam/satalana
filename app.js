@@ -54,7 +54,7 @@ $('#cinta').innerHTML = `<span>${'<b>Satalana somos todos</b><i>★</i>'.repeat(
 const nombre = id => porId[id]?.nombre || id;
 const escudo = p => p.escudo ? `<img src="img/rivales/${esc(p.escudo)}.webp" width="192" height="192" loading="lazy" alt="">` : `<i aria-hidden="true">${esc(p.rival?.[0] || '?')}</i>`;
 function filaPartido(p) {
-  const s = signo(p), tanda = p.penaltis && `${p.penaltis[0] > p.penaltis[1] ? 'ganado' : 'perdido'} ${p.penaltis.join('-')} en penaltis`;
+  const s = signo(p), tanda = typeof p.penaltis === 'string' ? `${p.penaltis} en penaltis` : p.penaltis && `${p.penaltis[0] > p.penaltis[1] ? 'ganado' : 'perdido'} ${p.penaltis.join('-')} en penaltis`;
   const pie = [p.rival && p.fase, tanda, p.porConfirmar && 'marcador provisional'].filter(Boolean).join(', ');
   const autores = Object.entries(p.goles || {}).map(([id, n]) => nombre(id) + (n > 1 ? ` (${n})` : '')).join(', ');
   return `<li class="partido">${escudo(p)}<div><b>${esc(p.rival || p.fase)}</b>${pie ? `<small>${esc(pie[0].toUpperCase() + pie.slice(1))}</small>` : ''}</div>

@@ -6,7 +6,7 @@
 //            jugadores: lista de ids de quienes estuvieron: ["asad", "adam"]
 //            Opcional, aplazadas: "las jornadas 1, 2 y 3" (partidos que aún no se han jugado)
 // PARTIDOS   Dentro de cada torneo: {fase: "Jornada 1", gf: 2, gc: 1}. gf son nuestros goles y gc los del rival.
-//            Opcional: rival: "Nombre", escudo: "nombre" (archivo img/rivales/nombre.webp), penaltis: [nuestros, suyos],
+//            Opcional: rival: "Nombre", escudo: "nombre" (archivo img/rivales/nombre.webp), penaltis: [nuestros, suyos] (o "ganado" / "perdido" si no se sabe la tanda),
 //            goles: {asad: 2, ibra: 1}, mvp: "asad", porConfirmar: true (marcador provisional)
 // JUGADORES  {id: "asad", nombre: "Asad"}. Opcional: dorsal: 56, posicion: "Portero", cargo: "Presidente".
 const DATOS = {
@@ -37,7 +37,13 @@ const DATOS = {
         {fase: "Cuarto partido", gf: 0, gc: 3}
       ]},
     {nombre: "Torrija League - Polvorón Cup", fecha: "2025-12-26", ronda: "Cuartos",
-      jugadores: ["adam", "asad", "anas", "mohitas", "iker", "ibra", "nassim", "ayoub-m", "munim", "yago", "ayoub-c"]},
+      jugadores: ["adam", "asad", "anas", "mohitas", "iker", "ibra", "nassim", "ayoub-m", "munim", "yago", "ayoub-c"],
+      partidos: [
+        {fase: "Fase de grupos", rival: "Domingueros", gf: 2, gc: 2, penaltis: [1, 3]},
+        {fase: "Fase de grupos", rival: "Castizos FC", escudo: "castizos", gf: 3, gc: 3, penaltis: "perdido", porConfirmar: true},
+        {fase: "Fase de grupos", rival: "Chavitos FC", escudo: "chavitos", gf: 5, gc: 1, porConfirmar: true},
+        {fase: "Cuartos", rival: "Masacre FC", escudo: "masacre", gf: 1, gc: 4}
+      ]},
     {nombre: "Torrija League", fecha: "2026-07-21", ronda: "Semifinal",
       jugadores: ["adam", "asad", "anas", "ibra", "reda", "munim", "hamit", "saife", "mohitas", "junior", "luchi"],
       partidos: [
