@@ -78,15 +78,15 @@ const DATOS = {
     equipos: [
       ["Brasil", null, 4, 1, 1, 23, 11],
       ["Satalana", null, 4, 0, 0, 15, 5],
-      ["Schalke Te Meto 04", null, 3, 1, 1, 20, 13],
+      ["Schalke Te Meto 04", "schalke-te-meto", 3, 1, 1, 20, 13],
       ["Los Jays-Tacosino", "los-jays", 3, 0, 2, 14, 13],
-      ["Gladiadores del Bar FC", null, 1, 3, 1, 9, 10],
-      ["Shishi FC", null, 1, 3, 2, 19, 21],
-      ["Drink Team", null, 2, 0, 3, 14, 16],
+      ["Gladiadores del Bar FC", "gladiadores-del-bar", 1, 3, 1, 9, 10],
+      ["Shishi FC", "shishi", 1, 3, 2, 19, 21],
+      ["Drink Team", "drink-team", 2, 0, 3, 14, 16],
       ["Colme Leyendas", "colme-leyendas", 2, 0, 4, 18, 25],
       ["Amazones FC", "amazones", 1, 2, 3, 9, 16],
       ["Finitos de Córdoba", "finitos", 1, 1, 3, 18, 22],
-      ["Mastur Team", null, 1, 1, 3, 13, 20]
+      ["Mastur Team", "mastur-team", 1, 1, 3, 13, 20]
     ]
   },
   // Plantilla actual: ids de los que siguen. El resto sale como antiguo jugador.
