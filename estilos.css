@@ -38,7 +38,7 @@ h1{font-size:clamp(52px,10vw,124px);margin:0 0 14px}#resumen{font-size:clamp(17p
 #recorrido button{margin-top:16px;border:1px solid currentColor;border-radius:22px;background:none;font-weight:600}
 .detalle{padding-top:12px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px)}.detalle h3{margin-bottom:4px}
 .kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}figure{margin:0}
-.percha{display:grid;place-items:center;aspect-ratio:563/712;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#351829,#150a10)}.percha img{width:100%;height:100%;object-fit:cover}.percha svg{width:78%}
+.percha{display:grid;place-items:center;aspect-ratio:563/712;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#351829,#150a10)}.percha img{width:100%;height:100%;object-fit:cover}
 figcaption h3{margin:18px 0 0}figcaption strong{color:var(--marca)}figcaption p{margin:4px 0 0;max-width:44ch}.insta{margin:32px 0 0;font-size:18px}.insta a{color:var(--marca);font-weight:600}
 #equipacion{background:var(--sup)}
 ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--linea)}
