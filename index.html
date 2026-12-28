@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>SATALANA, club de fútbol</title>
-<meta name="claude:search" content="Web de un equipo de fútbol amateur con su historial de torneos y ligas y la ronda a la que llegó en cada uno, quién ha jugado cada torneo, la plantilla actual, los antiguos jugadores y la equipación oficial. Se abre un torneo o un jugador para ver su detalle. Diseño rosa y negro con el escudo de un león coronado. Página de club, palmarés, plantilla.">
+<meta name="claude:search" content="Web de un equipo de fútbol amateur con su historial de torneos y ligas y la ronda a la que llegó en cada uno, los resultados con rivales, goleadores y MVP, quién ha jugado cada torneo, la plantilla actual, los antiguos jugadores y la equipación oficial. Se abre un torneo o un jugador para ver su detalle. Diseño rosa y negro con el escudo de un león coronado. Página de club, palmarés, plantilla.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="img/escudo-mini.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
-<link rel="stylesheet" href="estilos.css?v=f1e9d113">
+<link rel="stylesheet" href="estilos.css?v=9cf72d6d">
 <script>
 // Movimiento solo si el visitante no ha pedido reducirlo; si algo falla, se enseña todo sin animar
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -64,7 +64,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   <h2>Los números del equipo</h2>
   <h3>Los que más torneos han jugado</h3><ul id="fieles"></ul>
   <div class="dos" id="conPartidos"><div><h3>Balance de partidos</h3><div id="balance"></div></div><div><h3>Récords</h3><dl id="records"></dl></div></div>
-  <div id="conGoles"><h3>Clasificación de jugadores</h3><p class="intro">Pulsa una cabecera para ordenar. La media son los goles por partido.</p>
+  <div id="conGoles"><h3>Goleadores y MVP</h3><p class="intro" id="cuales"></p>
   <div class="scroll"><table id="tabla"><thead></thead><tbody></tbody></table></div></div>
 </div></section>
 
@@ -82,5 +82,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </main>
 <footer><div class="ancho"><strong data-equipo></strong><span>Hecha por tete (Adam)</span><a href="#inicio">Volver arriba</a></div></footer>
 <dialog id="ficha" aria-labelledby="fichaNombre"></dialog>
-<script src="datos.js?v=c1a9bcbc"></script><script src="app.js?v=3fc7bb46"></script>
+<script src="datos.js?v=8f740ecd"></script><script src="app.js?v=26947ed5"></script>
 </body></html>

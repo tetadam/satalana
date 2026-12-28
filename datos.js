@@ -3,9 +3,11 @@
 //
 // TORNEOS    De más antiguo a más nuevo. fecha: "año-mes-día". En una liga, usa además temporada: "26/27" y en fecha pon solo el año de inicio.
 //            ronda: "Fase de grupos", "Cuartos", "Semifinal", "Final" (subcampeones) o "Campeones". null = se está jugando.
-//            Opcional, partidos: [{fase: "Grupos", rival: "Nombre", gf: 2, gc: 1}]  (penaltis: [4, 3] si hubo tanda)
 //            jugadores: lista de ids de quienes estuvieron: ["asad", "adam"]
-//            o, con estadísticas, {asad: [partidos jugados, goles, asistencias]}
+//            Opcional, aplazadas: "las jornadas 1, 2 y 3" (partidos que aún no se han jugado)
+// PARTIDOS   Dentro de cada torneo: {fase: "Jornada 1", gf: 2, gc: 1}. gf son nuestros goles y gc los del rival.
+//            Opcional: rival: "Nombre", escudo: "nombre" (archivo img/rivales/nombre.webp), penaltis: [nuestros, suyos],
+//            goles: {asad: 2, ibra: 1}, mvp: "asad", porConfirmar: true (marcador provisional)
 // JUGADORES  {id: "asad", nombre: "Asad"}. Opcional: dorsal: 56, posicion: "Portero", cargo: "Presidente".
 const DATOS = {
   ejemplo: false, // true muestra un aviso de que los datos no son reales
@@ -14,17 +16,48 @@ const DATOS = {
     {nombre: "Torrija League - Polvorón Cup", fecha: "2023-12-23", ronda: "Cuartos",
       jugadores: ["izan", "asad", "nassim", "rubio", "chicho", "bili", "cham", "primo-cham", "susu", "matesanz", "alex-saiz", "sohaib", "ayoub-m", "mohitas"]},
     {nombre: "Torneo de la Sierra", fecha: "2024-12-07", ronda: "Final",
-      jugadores: ["adam", "asad", "ayoub-m", "genderson", "nassim", "sohaib", "adam-mt", "ibra", "hamit"]},
+      jugadores: ["adam", "asad", "ayoub-m", "genderson", "nassim", "sohaib", "adam-mt", "ibra", "hamit"],
+      partidos: [
+        {fase: "Primer partido", gf: 2, gc: 0},
+        {fase: "Semifinal", gf: 2, gc: 2, penaltis: [3, 2]},
+        {fase: "Final", gf: 1, gc: 1, penaltis: [2, 3]}
+      ]},
     {nombre: "Maratón de fútbol sala", fecha: "2025-07-04", ronda: "Fase de grupos",
-      jugadores: ["adam", "asad", "munim", "omar", "hamit", "anas", "edy", "ibra"]},
+      jugadores: ["adam", "asad", "munim", "omar", "hamit", "anas", "edy", "ibra"],
+      partidos: [
+        {fase: "Primer partido", gf: 1, gc: 2},
+        {fase: "Segundo partido", gf: 4, gc: 4},
+        {fase: "Tercer partido", gf: 3, gc: 7},
+        {fase: "Cuarto partido", gf: 0, gc: 3}
+      ]},
     {nombre: "Torrija League - Polvorón Cup", fecha: "2025-12-26", ronda: "Cuartos",
       jugadores: ["adam", "asad", "anas", "mohitas", "iker", "ibra", "nassim", "ayoub-m", "munim", "yago", "ayoub-c"]},
     {nombre: "Torrija League", fecha: "2026-07-21", ronda: "Semifinal",
-      jugadores: ["adam", "asad", "anas", "ibra", "reda", "munim", "hamit", "saife", "mohitas", "junior", "luchi"]},
+      jugadores: ["adam", "asad", "anas", "ibra", "reda", "munim", "hamit", "saife", "mohitas", "junior", "luchi"],
+      partidos: [
+        {fase: "Jornada 1", rival: "Omerta FC", escudo: "omerta", gf: 10, gc: 0, goles: {mohitas: 3, asad: 2, ibra: 2, anas: 2, junior: 1}, mvp: "mohitas"},
+        {fase: "Jornada 2", rival: "El Pozo VFB", escudo: "el-pozo", gf: 6, gc: 4, goles: {junior: 2, hamit: 1, mohitas: 1, asad: 1, munim: 1}, mvp: "junior"},
+        {fase: "Jornada 3", rival: "Masacre FC", escudo: "masacre", gf: 4, gc: 4, penaltis: [2, 3], goles: {asad: 3, junior: 1}, mvp: "asad"},
+        {fase: "Jornada 4", rival: "Chavitos FC", escudo: "chavitos", gf: 3, gc: 3, penaltis: [2, 3], goles: {mohitas: 2, asad: 1}, mvp: "munim"},
+        {fase: "Cuartos", rival: "Renegados FC", escudo: "renegados", gf: 3, gc: 0, goles: {asad: 2, ibra: 1}, mvp: "luchi"},
+        {fase: "Semifinal", rival: "Los Titis", escudo: "los-titis", gf: 3, gc: 5, goles: {luchi: 2, mohitas: 1}}
+      ]},
     {nombre: "Torrija League - Polvorón Cup", fecha: "2026-12-26", ronda: "Fase de grupos",
-      jugadores: ["adam", "asad", "anas", "munim", "ibra", "isma", "nassim", "saife", "risco", "junior", "sohaib"]},
+      jugadores: ["adam", "asad", "anas", "munim", "ibra", "isma", "nassim", "saife", "risco", "junior", "sohaib"],
+      partidos: [
+        {fase: "Primer partido", rival: "La Pampara FC", escudo: "la-pampara", gf: 2, gc: 3},
+        {fase: "Segundo partido", rival: "Red Devils FC", escudo: "red-devils", gf: 1, gc: 2},
+        {fase: "Tercer partido", rival: "Frontón United", escudo: "fronton-united", gf: 10, gc: 7, porConfirmar: true}
+      ]},
     {nombre: "Liga social", fecha: "2026", temporada: "26/27", ronda: null,
-      jugadores: ["adam", "asad", "nassim", "munim", "ibra", "anas", "reda", "isma", "saife", "hamit", "mimet", "sohaib"]}
+      jugadores: ["adam", "asad", "nassim", "munim", "ibra", "anas", "reda", "isma", "saife", "hamit", "mimet", "sohaib"],
+      aplazadas: "las jornadas 1, 2 y 3",
+      partidos: [
+        {fase: "Jornada 4", rival: "Amazones FC", escudo: "amazones", gf: 4, gc: 0, goles: {nassim: 2, munim: 1, anas: 1}, mvp: "nassim"},
+        {fase: "Jornada 5", rival: "Colme Leyendas", escudo: "colme-leyendas", gf: 3, gc: 2, goles: {nassim: 1, isma: 1, munim: 1}, mvp: "adam"},
+        {fase: "Jornada 6", rival: "Finitos de Córdoba", escudo: "finitos", gf: 4, gc: 1, goles: {nassim: 2, munim: 1, anas: 1}, mvp: "sohaib"},
+        {fase: "Jornada 7", rival: "Los Jays FC", escudo: "los-jays", gf: 4, gc: 2, goles: {nassim: 2, hamit: 1, ibra: 1}, mvp: "nassim"}
+      ]}
   ],
   // Plantilla actual: ids de los que siguen. El resto sale como antiguo jugador.
   actuales: ["adam", "asad", "nassim", "munim", "ibra", "anas", "reda", "isma", "saife", "hamit", "mimet", "sohaib"],

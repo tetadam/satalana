@@ -7,8 +7,7 @@ const { equipo, jugadores } = DATOS;
 const RONDAS = ['Fase de grupos', 'Cuartos', 'Semifinal', 'Final', 'Campeones'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 // El orden de datos.js es el orden de la web; partidos y jugadores son opcionales
-// jugadores puede ser una lista de ids (solo quién estuvo) o { id: [partidos, goles, asistencias] }
-const torneos = DATOS.torneos.map(t => ({ partidos: [], ...t, jugadores: Array.isArray(t.jugadores) ? Object.fromEntries(t.jugadores.map(id => [id, null])) : t.jugadores || {} }));
+const torneos = DATOS.torneos.map(t => ({ partidos: [], jugadores: [], ...t }));
 const cuando = t => { if (t.temporada) return `Temporada ${t.temporada}`; const [a, m, d] = t.fecha.split('-'); return `${+d} de ${MESES[m - 1]} de ${a}`; };
 const anio = t => t.temporada || t.fecha.slice(0, 4);
 const inicio = t => t.fecha.slice(0, 4);
@@ -19,13 +18,15 @@ const partidos = torneos.flatMap(t => t.partidos.map(p => ({ ...p, torneo: t }))
 // Una tanda de penaltis cuenta como empate en el balance, como en las estadísticas oficiales
 const signo = p => p.gf > p.gc ? 'g' : p.gf < p.gc ? 'p' : 'e';
 const NOMBRE = { g: 'Victoria', e: 'Empate', p: 'Derrota' };
+const golesDe = (ps, id) => suma(ps, p => p.goles?.[id] || 0);
+const mvpsDe = (ps, id) => ps.filter(p => p.mvp === id).length;
+const conGoleadores = t => t.partidos.some(p => p.goles);
 const balance = ps => Object.fromEntries(['g', 'e', 'p'].map(k => [k, ps.filter(p => signo(p) === k).length]));
 
 const fichas = jugadores.map(j => {
-  const hist = torneos.filter(t => j.id in t.jugadores).map(t => ({ t, n: t.jugadores[j.id] }));
-  const [pj, goles, asist] = [0, 1, 2].map(i => suma(hist, h => h.n?.[i] || 0));
+  const hist = torneos.filter(t => t.jugadores.includes(j.id)).map(t => ({ t, goles: golesDe(t.partidos, j.id), mvp: mvpsDe(t.partidos, j.id) }));
   const anios = hist.map(h => inicio(h.t));
-  return { ...j, hist, torneos: hist.length, pj, goles, asist, media: pj ? goles / pj : 0, activo: DATOS.actuales.includes(j.id), etapa: anios[0] === anios.at(-1) ? anios[0] : `${anios[0]} a ${anios.at(-1)}` };
+  return { ...j, hist, torneos: hist.length, goles: suma(hist, h => h.goles), mvp: suma(hist, h => h.mvp), activo: DATOS.actuales.includes(j.id), etapa: anios[0] === anios.at(-1) ? anios[0] : `${anios[0]} a ${anios.at(-1)}` };
 });
 const porId = Object.fromEntries(fichas.map(f => [f.id, f]));
 const papel = j => j.cargo && j.posicion ? `${j.cargo} y ${j.posicion.toLowerCase()}` : j.cargo || j.posicion || '';
@@ -49,17 +50,27 @@ $('#cifras').innerHTML = [['Competiciones', torneos.length], [veces('Campeones')
 $('#cinta').innerHTML = `<span>${'<b>Satalana somos todos</b><i>★</i>'.repeat(6)}</span>`.repeat(2);
 
 // Torneos
+const nombre = id => porId[id]?.nombre || id;
+const escudo = p => p.escudo ? `<img src="img/rivales/${esc(p.escudo)}.webp" width="192" height="192" loading="lazy" alt="">` : `<i aria-hidden="true">${esc(p.rival?.[0] || '?')}</i>`;
+function filaPartido(p) {
+  const s = signo(p), tanda = p.penaltis && `${p.penaltis[0] > p.penaltis[1] ? 'ganado' : 'perdido'} ${p.penaltis.join('-')} en penaltis`;
+  const pie = [p.rival && p.fase, tanda, p.porConfirmar && 'marcador provisional'].filter(Boolean).join(', ');
+  const autores = Object.entries(p.goles || {}).map(([id, n]) => nombre(id) + (n > 1 ? ` (${n})` : '')).join(', ');
+  return `<li class="partido">${escudo(p)}<div><b>${esc(p.rival || p.fase)}</b>${pie ? `<small>${esc(pie[0].toUpperCase() + pie.slice(1))}</small>` : ''}</div>
+    <div class="marcador"><b>${esc(p.gf)}-${esc(p.gc)}</b><span class="${s}">${NOMBRE[s]}</span></div>
+    ${autores || p.mvp ? `<p>${autores ? `<span><strong>Goles:</strong> ${esc(autores)}</span>` : ''}${p.mvp ? `<span><strong>MVP:</strong> ${esc(nombre(p.mvp))}</span>` : ''}</p>` : ''}</li>`;
+}
 function detalle(t) {
   const b = balance(t.partidos);
-  const quienes = Object.keys(t.jugadores).filter(id => porId[id]).map(id => { const [, g = 0, a = 0] = t.jugadores[id] || []; return { j: porId[id], g, a }; }).sort((x, y) => y.g - x.g || y.a - x.a);
-  return `${t.partidos.length ? `<p>${plural(b.g, 'victoria', 'victorias')}, ${plural(b.e, 'empate', 'empates')} y ${plural(b.p, 'derrota', 'derrotas')}. ${suma(t.partidos, p => p.gf)} goles a favor y ${suma(t.partidos, p => p.gc)} en contra.</p>
-    <h3>Partidos</h3><ul>${t.partidos.map(p => `<li class="partido"><span>${esc(p.rival)}<small>${esc(p.fase)}${p.penaltis ? `, ${p.penaltis.map(esc).join('-')} en penaltis` : ''}</small></span><b>${esc(p.gf)}-${esc(p.gc)}</b><span class="${signo(p)}">${NOMBRE[signo(p)]}</span></li>`).join('')}</ul>` : ''}
-    ${quienes.length ? `<h3>Jugadores</h3><ul>${quienes.map(({ j, g, a }) => `<li><button class="enlace" data-j="${esc(j.id)}"><span>${esc(j.nombre)}</span><span>${[papel(j), g && plural(g, 'gol', 'goles'), a && plural(a, 'asistencia', 'asistencias')].filter(Boolean).map(esc).join(', ')}</span></button></li>`).join('')}</ul>` : ''}`;
+  const quienes = t.jugadores.filter(id => porId[id]).map(id => ({ j: porId[id], g: golesDe(t.partidos, id), m: mvpsDe(t.partidos, id) })).sort((x, y) => y.g - x.g || y.m - x.m);
+  return `${t.partidos.length ? `<p>${plural(b.g, 'victoria', 'victorias')}, ${plural(b.e, 'empate', 'empates')} y ${plural(b.p, 'derrota', 'derrotas')}. ${suma(t.partidos, p => p.gf)} goles a favor y ${suma(t.partidos, p => p.gc)} en contra.${t.aplazadas ? ` Aplazadas: ${esc(t.aplazadas)}.` : ''}</p>
+    <h3>Partidos</h3><ul>${t.partidos.map(filaPartido).join('')}</ul>` : ''}
+    ${quienes.length ? `<h3>Jugadores</h3><ul>${quienes.map(({ j, g, m }) => `<li><button class="enlace" data-j="${esc(j.id)}"><span>${esc(j.nombre)}</span><span>${[papel(j), g && plural(g, 'gol', 'goles'), m && `${m} MVP`].filter(Boolean).map(esc).join(', ')}</span></button></li>`).join('')}</ul>` : ''}`;
 }
 // El mejor resultado (el más reciente, si hay varios iguales) se destaca
 const destacado = torneos.reduce((m, t) => nivel(t) >= nivel(m) ? t : m, torneos[0]);
 $('#recorrido').innerHTML = torneos.map((t, i) => {
-  const n = nivel(t), cuantos = Object.keys(t.jugadores).length;
+  const n = nivel(t), cuantos = t.jugadores.length;
   return `<li style="--i:${i}" class="${t === destacado ? 'top' : n < 0 ? 'vivo' : ''}">
     <p class="cuando">${esc(cuando(t))}</p><h3>${esc(t.nombre)}</h3>
     <strong>${esc(resultado(t))}</strong>
@@ -83,11 +94,11 @@ function pintarPlantilla() {
   $('#jugadores').innerHTML = lista.map((j, i) => `<button class="jug" style="--i:${Math.min(i, 11)}" data-j="${esc(j.id)}">${camiseta(j)}<b>${esc(j.nombre)}</b><small>${esc(papel(j) || (j.activo ? 'Jugador' : 'Antiguo'))}</small><em>${enTorneos(j.torneos)}</em></button>`).join('') || '<p>No hay ningún jugador con ese nombre en este grupo.</p>';
 }
 function abrirFicha(id) {
-  const j = porId[id];
+  const j = porId[id], con = j.goles || j.mvp;
   $('#ficha').innerHTML = `<div class="cab">${camiseta(j)}<div><h3 id="fichaNombre">${esc(j.nombre)}</h3><p>${papel(j) ? `${esc(papel(j))}. ` : ''}${j.activo ? 'En la plantilla actual' : 'Antiguo jugador'}. ${enTorneos(j.torneos)}, ${esc(j.etapa)}.</p></div></div>
-    <table><thead><tr><th>Torneo</th>${j.pj ? '<th>Partidos</th><th>Goles</th><th>Asist.</th>' : '<th>Resultado</th>'}</tr></thead><tbody>
-    ${j.hist.map(({ t, n }) => `<tr><td>${esc(t.nombre)}<small>${esc(anio(t))}${j.pj ? `, ${esc(resultado(t).toLowerCase())}` : ''}</small></td>${j.pj ? [0, 1, 2].map(i => `<td>${esc(n?.[i] ?? '')}</td>`).join('') : `<td>${esc(resultado(t))}</td>`}</tr>`).join('')}
-    ${j.pj ? `<tr><th>Total</th><th>${j.pj}</th><th>${j.goles}</th><th>${j.asist}</th></tr>` : ''}</tbody></table><button id="cerrar">Cerrar</button>`;
+    <table><thead><tr><th>Torneo</th>${con ? '<th>Goles</th><th>MVP</th>' : '<th>Resultado</th>'}</tr></thead><tbody>
+    ${j.hist.map(({ t, goles, mvp }) => `<tr><td>${esc(t.nombre)}<small>${esc(anio(t))}${con ? `, ${esc(resultado(t).toLowerCase())}` : ''}</small></td>${con ? (conGoleadores(t) ? [goles, mvp] : ['–', '–']).map(n => `<td>${n}</td>`).join('') : `<td>${esc(resultado(t))}</td>`}</tr>`).join('')}
+    ${con ? `<tr><th>Total</th><th>${j.goles}</th><th>${j.mvp}</th></tr>` : ''}</tbody></table>${con && j.hist.some(h => !conGoleadores(h.t)) ? '<p class="nota">Un guion (–) indica que no tenemos apuntados los goleadores de ese torneo.</p>' : ''}<button id="cerrar">Cerrar</button>`;
   abrir();
 }
 
@@ -95,25 +106,31 @@ function abrirFicha(id) {
 const fieles = [...fichas].sort((a, b) => b.torneos - a.torneos).filter(f => f.torneos > 2);
 $('#fieles').innerHTML = fieles.map(f => `<li><button class="fiel" data-j="${esc(f.id)}"><span>${esc(f.nombre)}</span><i><b style="--w:${100 * f.torneos / torneos.length}%">${f.torneos}</b></i></button></li>`).join('');
 $('#conPartidos').hidden = !partidos.length;
-$('#conGoles').hidden = !fichas.some(f => f.pj);
+$('#conGoles').hidden = !partidos.some(p => p.goles);
 const total = balance(partidos);
-$('#balance').innerHTML = partidos.length ? ['barra', 'ley'].map(c => `<div class="${c}">${['g', 'e', 'p'].filter(k => total[k]).map(k => `<span${c === 'barra' ? ` class="${k}"` : ''} style="flex:${total[k]} 1 0">${c === 'barra' ? total[k] : { g: 'Victorias', e: 'Empates', p: 'Derrotas' }[k]}</span>`).join('')}</div>`).join('') + `<p class="intro">${partidos.length} partidos, ${suma(partidos, p => p.gf)} goles a favor y ${suma(partidos, p => p.gc)} en contra.</p>` : '<p>Sin partidos registrados.</p>';
+const lista = xs => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0];
+const huecos = torneos.filter(t => !t.partidos.length).map(t => `${t.nombre} de ${anio(t)}`);
+const dudosos = partidos.filter(p => p.porConfirmar).map(p => `${p.gf}-${p.gc} contra ${p.rival || 'rival sin apuntar'}`);
+const avisos = [huecos.length && `Faltan por apuntar: ${lista(huecos)}.`, dudosos.length && `Marcador provisional: ${lista(dudosos)}.`, partidos.some(p => p.penaltis) && 'Los partidos decididos en penaltis cuentan como empate.'].filter(Boolean).map(esc).join(' ');
+$('#balance').innerHTML = partidos.length ? ['barra', 'ley'].map(c => `<div class="${c}">${['g', 'e', 'p'].filter(k => total[k]).map(k => `<span${c === 'barra' ? ` class="${k}"` : ''} style="flex:${total[k]} 1 0">${c === 'barra' ? total[k] : { g: 'Victorias', e: 'Empates', p: 'Derrotas' }[k]}</span>`).join('')}</div>`).join('') + `<p class="intro">${partidos.length} partidos, ${suma(partidos, p => p.gf)} goles a favor y ${suma(partidos, p => p.gc)} en contra.</p><p class="nota">${avisos}</p>` : '';
 const lider = k => { const m = Math.max(0, ...fichas.map(f => f[k])); return m ? `${fichas.filter(f => f[k] === m).map(f => f.nombre).join(', ')} (${m})` : null; };
 const mejor = Math.max(...torneos.map(nivel));
 const goleada = partidos.filter(p => p.gf > p.gc).sort((a, b) => (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf)[0];
 $('#records').innerHTML = [['Mejor resultado', mejor >= 0 && `${resultado({ ronda: RONDAS[mejor] })} (${torneos.filter(t => nivel(t) === mejor).map(anio).join(', ')})`],
-  ['Mayor victoria', goleada && `${goleada.gf}-${goleada.gc} a ${goleada.rival} (${anio(goleada.torneo)})`],
-  ['Máximo goleador', lider('goles')], ['Máximo asistente', lider('asist')], ['Más partidos', lider('pj')]]
+  ['Mayor victoria', goleada && `${goleada.gf}-${goleada.gc}${goleada.rival ? ` a ${goleada.rival}` : ''} (${anio(goleada.torneo)})`],
+  ['Máximo goleador', lider('goles')], ['Más veces MVP', lider('mvp')]]
   .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
 
-const COLS = [['nombre', 'Jugador'], ['torneos', 'Torneos'], ['pj', 'Partidos'], ['goles', 'Goles'], ['asist', 'Asist.'], ['media', 'Media']];
+const COLS = [['nombre', 'Jugador'], ['torneos', 'Torneos'], ['goles', 'Goles'], ['mvp', 'MVP']];
+const apuntados = torneos.filter(conGoleadores);
+$('#cuales').textContent = `Con los ${partidos.filter(p => p.goles).length} partidos de los que tenemos goleadores: ${lista(apuntados.map(t => `${t.nombre} ${anio(t)}`))}. Pulsa una cabecera para ordenar.`;
 let orden = 'goles', sentido = -1;
 $('#tabla thead').innerHTML = `<tr>${COLS.map(([k, n]) => `<th data-k="${k}"><button data-o="${k}">${n}</button></th>`).join('')}</tr>`;
 function pintarTabla() {
   document.querySelectorAll('#tabla th').forEach(th => th.dataset.k === orden ? th.setAttribute('aria-sort', sentido < 0 ? 'descending' : 'ascending') : th.removeAttribute('aria-sort'));
   const cmp = (a, b) => orden === 'nombre' ? a.nombre.localeCompare(b.nombre, 'es', { numeric: true }) : a[orden] - b[orden];
-  $('#tabla tbody').innerHTML = [...fichas].sort((a, b) => sentido * cmp(a, b) || b.goles - a.goles || b.asist - a.asist)
-    .map(j => `<tr><td><button class="enlace" data-j="${esc(j.id)}"><span>${esc(j.nombre)}</span></button></td><td>${j.torneos}</td><td>${j.pj}</td><td>${j.goles}</td><td>${j.asist}</td><td>${j.media.toFixed(2).replace('.', ',')}</td></tr>`).join('');
+  $('#tabla tbody').innerHTML = fichas.filter(f => f.goles || f.mvp).sort((a, b) => sentido * cmp(a, b) || b.goles - a.goles || b.mvp - a.mvp)
+    .map(j => `<tr><td><button class="enlace" data-j="${esc(j.id)}"><span>${esc(j.nombre)}</span></button></td><td>${j.torneos}</td><td>${j.goles}</td><td>${j.mvp}</td></tr>`).join('');
 }
 
 // Las secciones aparecen solas cuando datos.js tiene con qué llenarlas
