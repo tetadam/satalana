@@ -52,20 +52,24 @@ $('#cinta').innerHTML = `<span>${'<b>Satalana somos todos</b><i>★</i>'.repeat(
 
 // Torneos
 const nombre = id => porId[id]?.nombre || id;
-const escudo = p => p.escudo ? `<img src="img/rivales/${esc(p.escudo)}.webp" width="192" height="192" loading="lazy" alt="">` : `<i aria-hidden="true">${esc(p.rival?.[0] || '?')}</i>`;
-function filaPartido(p) {
+const equipoEnMarcador = (img, texto) => `<div class="equipo">${img}<b>${esc(texto)}</b></div>`;
+const escudoVacio = '<svg viewBox="0 0 60 68" aria-hidden="true"><use href="#vacio"/></svg>';
+const nuestro = equipoEnMarcador('<img src="img/leon.webp" width="712" height="750" alt="">', 'Satalana');
+// Marcador de un partido, siempre con Satalana a la izquierda; sin escudo o sin rival conocido, sale un escudo vacío
+function marcador(p) {
   const s = signo(p), tanda = typeof p.penaltis === 'string' ? `${p.penaltis} en penaltis` : p.penaltis && `${p.penaltis[0] > p.penaltis[1] ? 'ganado' : 'perdido'} ${p.penaltis.join('-')} en penaltis`;
-  const pie = [p.rival && p.fase, tanda, p.porConfirmar && 'marcador provisional'].filter(Boolean).join(', ');
   const autores = Object.entries(p.goles || {}).map(([id, n]) => nombre(id) + (n > 1 ? ` (${n})` : '')).join(', ');
-  return `<li class="partido">${escudo(p)}<div><b>${esc(p.rival || p.fase)}</b>${pie ? `<small>${esc(pie[0].toUpperCase() + pie.slice(1))}</small>` : ''}</div>
-    <div class="marcador"><b>${esc(p.gf)}-${esc(p.gc)}</b><span class="${s}">${NOMBRE[s]}</span></div>
-    ${autores || p.mvp ? `<p>${autores ? `<span><strong>Goles:</strong> ${esc(autores)}</span>` : ''}${p.mvp ? `<span><strong>MVP:</strong> ${esc(nombre(p.mvp))}</span>` : ''}</p>` : ''}</li>`;
+  const suyo = p.escudo ? `<img src="img/rivales/${esc(p.escudo)}.webp" width="192" height="192" loading="lazy" alt="">` : escudoVacio;
+  return `<li class="partido"><p class="fase">${esc(p.fase)}</p>
+    <div class="cruce">${nuestro}<div class="tanteo"><b>${esc(p.gf)}-${esc(p.gc)}</b><span class="${s}">${NOMBRE[s]}</span></div>${equipoEnMarcador(suyo, p.rival || 'Rival')}</div>
+    ${tanda || p.porConfirmar ? `<p class="fase">${esc([tanda, p.porConfirmar && 'marcador provisional'].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase()))}</p>` : ''}
+    ${autores || p.mvp ? `<p class="autores">${autores ? `<span><strong>Goles:</strong> ${esc(autores)}</span>` : ''}${p.mvp ? `<span><strong>MVP:</strong> ${esc(nombre(p.mvp))}</span>` : ''}</p>` : ''}</li>`;
 }
 function detalle(t) {
   const b = balance(t.partidos);
   const quienes = t.jugadores.filter(id => porId[id]).map(id => ({ j: porId[id], g: golesDe(t.partidos, id), m: mvpsDe(t.partidos, id) })).sort((x, y) => y.g - x.g || y.m - x.m);
   return `${t.partidos.length ? `<p>${plural(b.g, 'victoria', 'victorias')}, ${plural(b.e, 'empate', 'empates')} y ${plural(b.p, 'derrota', 'derrotas')}. ${suma(t.partidos, p => p.gf)} goles a favor y ${suma(t.partidos, p => p.gc)} en contra.${t.aplazadas ? ` Aplazadas: ${esc(t.aplazadas)}.` : ''}</p>
-    <h3>Partidos</h3><ul>${t.partidos.map(filaPartido).join('')}</ul>` : ''}
+    <h3>Partidos</h3><ul class="partidos">${t.partidos.map(marcador).join('')}</ul>` : ''}
     ${quienes.length ? `<h3>Jugadores</h3><ul>${quienes.map(({ j, g, m }) => `<li><button class="enlace" data-j="${esc(j.id)}"><span>${esc(j.nombre)}</span><span>${[papel(j), g && plural(g, 'gol', 'goles'), m && `${m} MVP`].filter(Boolean).map(esc).join(', ')}</span></button></li>`).join('')}</ul>` : ''}`;
 }
 // El mejor resultado (el más reciente, si hay varios iguales) se destaca
@@ -78,6 +82,10 @@ $('#recorrido').innerHTML = torneos.map((t, i) => {
     ${n < 0 ? '' : `<div class="camino" style="--p:${n * 25}%" aria-hidden="true">${RONDAS.map((r, k) => `<i class="${k < n ? 'si' : k === n ? 'fin' : ''}"></i>`).join('')}</div><p class="extremos" aria-hidden="true"><span>Grupos</span><span>Título</span></p>`}
     ${t.partidos.length || cuantos ? `<button data-t="${i}">${t.partidos.length ? 'Ver partidos y jugadores' : `Ver los ${cuantos} jugadores`}</button>` : ''}</li>`;
 }).join('');
+// Resultados, del torneo más reciente al más antiguo
+$('#listaResultados').innerHTML = torneos.filter(t => t.partidos.length).reverse().map(t => `<section class="bloque" aria-label="${esc(t.nombre)} ${esc(anio(t))}">
+  <h3>${esc(t.nombre)} <span>${esc(anio(t))}</span></h3><p>${esc(resultado(t))}${t.aplazadas ? `. Aplazadas: ${esc(t.aplazadas)}` : ''}</p>
+  <ul class="partidos">${t.partidos.map(marcador).join('')}</ul></section>`).join('');
 function abrirTorneo(t) {
   $('#ficha').innerHTML = `<h3 id="fichaNombre">${esc(t.nombre)}</h3><p>${esc(cuando(t))}. ${esc(resultado(t))}.</p>${detalle(t)}<button id="cerrar">Cerrar</button>`;
   abrir();
@@ -135,7 +143,7 @@ function pintarTabla() {
 }
 
 // Las secciones aparecen solas cuando datos.js tiene con qué llenarlas
-for (const [id, hay] of [['plantilla', jugadores.length], ['estadisticas', fieles.length || partidos.length]])
+for (const [id, hay] of [['resultados', partidos.length], ['plantilla', jugadores.length], ['estadisticas', fieles.length || partidos.length]])
   if (!hay) { $('#' + id).hidden = true; $(`.enlaces [href="#${id}"]`).hidden = true; }
 
 document.addEventListener('click', e => {
@@ -178,7 +186,7 @@ if (raiz.classList.contains('mov')) {
     e.target.classList.add('ve');
     if (e.target.id === 'cifras') e.target.querySelectorAll('dd').forEach(contar);
   }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('h2, .intro, #recorrido > li, .filtros, #jugadores, #fieles > li, figure, .insta, #cifras').forEach(e => { e.classList.add('sube'); vista.observe(e); });
+  document.querySelectorAll('h2, .intro, .bloque > h3, #listaResultados .partido, #recorrido > li, .filtros, #jugadores, #fieles > li, figure, .insta, #cifras').forEach(e => { e.classList.add('sube'); vista.observe(e); });
 
   // Capas que se mueven con la página: el león, el lema y la barra de avance
   const lema = $('.lema'), tarjetas = [...document.querySelectorAll('#recorrido > li')];

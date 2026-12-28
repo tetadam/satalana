@@ -6,7 +6,7 @@
 <link rel="icon" href="img/escudo-mini.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
-<link rel="stylesheet" href="estilos.css?v=9cf72d6d">
+<link rel="stylesheet" href="estilos.css?v=b290da59">
 <script>
 // Movimiento solo si el visitante no ha pedido reducirlo; si algo falla, se enseña todo sin animar
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -33,11 +33,12 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     <path fill="none" stroke="#ffc42e" stroke-width="9" d="M72 156c0-34 5-55 14-55s14 21 14 49c0-28 5-49 14-49s14 21 14 55"/>
     <image href="img/escudo-antiguo.webp" x="114" y="51" width="30" height="30"/>
   </symbol>
+  <symbol id="vacio" viewBox="0 0 60 68"><path fill="#fff" stroke="#c98fa8" stroke-width="3" stroke-dasharray="6 4" stroke-linejoin="round" d="M30 3 56 11v24c0 15-11 25-26 30C15 60 4 50 4 35V11Z"/></symbol>
 </defs></svg>
 
 <p id="aviso" hidden>Datos de ejemplo: los torneos, jugadores y resultados que ves todavía no son los del equipo.</p>
 <header><nav><a class="marca" href="#inicio" aria-label="Inicio"><img src="img/leon.webp" width="712" height="750" alt=""></a>
-<div class="enlaces"><a href="#torneos">Torneos</a><a href="#plantilla">Plantilla</a><a href="#estadisticas">Números</a><a href="#equipacion">Camisetas</a></div></nav></header>
+<div class="enlaces"><a href="#torneos">Torneos</a><a href="#resultados">Resultados</a><a href="#plantilla">Plantilla</a><a href="#estadisticas">Números</a><a href="#equipacion">Camisetas</a></div></nav></header>
 
 <main>
 <section class="portada" id="inicio">
@@ -51,6 +52,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <section id="torneos"><div class="ancho">
   <h2>Hasta dónde llegamos</h2><p class="intro">Todas las competiciones, de la más antigua a la más reciente.</p>
   <ol id="recorrido"></ol>
+</div></section>
+
+<section id="resultados"><div class="ancho">
+  <h2>Todos los resultados</h2><p class="intro">Partido a partido, del torneo más reciente al más antiguo.</p>
+  <div id="listaResultados"></div>
 </div></section>
 
 <section id="plantilla"><div class="ancho">
@@ -82,5 +88,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </main>
 <footer><div class="ancho"><strong data-equipo></strong><span>Hecha por tete (Adam)</span><a href="#inicio">Volver arriba</a></div></footer>
 <dialog id="ficha" aria-labelledby="fichaNombre"></dialog>
-<script src="datos.js?v=88a3d1c9"></script><script src="app.js?v=08090d44"></script>
+<script src="datos.js?v=88a3d1c9"></script><script src="app.js?v=b2bab665"></script>
 </body></html>
