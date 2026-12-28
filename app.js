@@ -28,7 +28,10 @@ const fichas = jugadores.map(j => {
   return { ...j, hist, torneos: hist.length, pj, goles, asist, media: pj ? goles / pj : 0, activo: DATOS.actuales.includes(j.id), etapa: anios[0] === anios.at(-1) ? anios[0] : `${anios[0]} a ${anios.at(-1)}` };
 });
 const porId = Object.fromEntries(fichas.map(f => [f.id, f]));
-const papel = j => [j.cargo, j.posicion].filter(Boolean).join(' y ');
+const papel = j => j.cargo && j.posicion ? `${j.cargo} y ${j.posicion.toLowerCase()}` : j.cargo || j.posicion || '';
+// De la portería al ataque; sin posición, al final
+const LINEAS = ['Portero', 'Defensa', 'Central', 'Lateral', 'Mediocentro', 'Extremo', 'Delantero'];
+const linea = j => (LINEAS.indexOf(j.posicion) + 1) || 99;
 const enTorneos = n => plural(n, 'torneo', 'torneos');
 // Camiseta de espaldas: nombre y dorsal o, si no se sabe el dorsal, una estrella como la del escudo
 const camiseta = j => `<svg viewBox="0 0 200 220" aria-hidden="true"${j.activo ? '' : ' class="ex"'}><use href="#camiseta"/><text class="nom" x="100" y="72" text-anchor="middle" style="font-size:${Math.min(26, 185 / j.nombre.length)}px">${esc(j.nombre.toUpperCase())}</text>${j.dorsal != null ? `<text class="num" x="100" y="152" text-anchor="middle">${esc(j.dorsal)}</text>` : '<path class="estrella" d="m100 90 9 27h28l-23 17 9 27-23-17-23 17 9-27-23-17h28Z"/>'}</svg>`;
@@ -73,7 +76,7 @@ function pintarPlantilla() {
   const q = sinTildes($('#buscar').value.trim());
   document.querySelectorAll('#estado button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filtro));
   const lista = fichas.filter(j => (filtro === 'todos' || j.activo === (filtro === 'actuales')) && sinTildes(j.nombre).includes(q))
-    .sort((a, b) => b.activo - a.activo || !!b.cargo - !!a.cargo || (b.posicion === 'Portero') - (a.posicion === 'Portero') || b.torneos - a.torneos);
+    .sort((a, b) => b.activo - a.activo || linea(a) - linea(b) || b.torneos - a.torneos);
   $('#jugadores').innerHTML = lista.map(j => `<button class="jug" data-j="${esc(j.id)}">${camiseta(j)}<b>${esc(j.nombre)}</b><small>${enTorneos(j.torneos)}</small><small>${esc(papel(j))}</small></button>`).join('') || '<p>No hay ningún jugador con ese nombre en este grupo.</p>';
 }
 function abrirFicha(id) {
