@@ -59,7 +59,7 @@ const DATOS = {
       partidos: [
         {fase: "Primer partido", rival: "La Pampara FC", escudo: "la-pampara", gf: 2, gc: 3},
         {fase: "Segundo partido", rival: "Red Devils FC", escudo: "red-devils", gf: 1, gc: 2},
-        {fase: "Tercer partido", rival: "Frontón United", escudo: "fronton-united", gf: 10, gc: 7}
+        {fase: "Tercer partido", rival: "Frontón United", escudo: "fronton-united", gf: 10, gc: 7, goles: {munim: 2, nassim: 2, asad: 1, anas: 1, ibra: 1, isma: 1, risco: 1, adam: 1}}
       ]},
     {nombre: "Liga social", fecha: "2026", temporada: "26/27", ronda: null,
       jugadores: ["adam", "asad", "nassim", "munim", "ibra", "anas", "reda", "isma", "saife", "hamit", "mimet", "sohaib"],
