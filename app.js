@@ -88,11 +88,11 @@ $('#listaResultados').innerHTML = torneos.filter(t => t.partidos.length).reverse
   <h3>${esc(t.nombre)} <span>${esc(anio(t))}</span></h3><p>${esc(resultado(t))}${t.aplazadas ? `. Aplazadas: ${esc(t.aplazadas)}` : ''}</p>
   <ul class="partidos">${t.partidos.map(marcador).join('')}</ul></section>`).join('');
 // Fotos, del torneo más reciente al más antiguo; la sección no sale mientras no haya ninguna
-const fotos = torneos.filter(t => t.fotos?.length).reverse().flatMap(t => t.fotos.map(([archivo, texto]) => ({ archivo, t, texto: texto || `${t.nombre} ${anio(t)}` })));
+const fotos = torneos.filter(t => t.fotos?.length).reverse().flatMap(t => t.fotos.map(([archivo, ancho, alto, texto]) => ({ archivo, ancho, alto, t, texto: texto || `${t.nombre} ${anio(t)}` })));
 $('#fotos').hidden = !fotos.length;
 $('#galeria').innerHTML = [...new Set(fotos.map(f => f.t))].map(t => `<section class="bloque" aria-label="Fotos de ${esc(t.nombre)} ${esc(anio(t))}">
   <h3>${esc(t.nombre)} <span>${esc(anio(t))}</span></h3>
-  <div class="mosaico">${fotos.map((f, i) => f.t === t ? `<button data-foto="${i}"><img src="img/fotos/${esc(f.archivo)}.webp" loading="lazy" alt="${esc(f.texto)}"></button>` : '').join('')}</div></section>`).join('');
+  <div class="mosaico">${fotos.map((f, i) => f.t === t ? `<button data-foto="${i}" style="--r:${(f.ancho / f.alto).toFixed(3)}"><img src="img/fotos/${esc(f.archivo)}-m.webp" width="${f.ancho}" height="${f.alto}" loading="lazy" alt="${esc(f.texto)}"></button>` : '').join('')}</div></section>`).join('');
 let fotoActual = 0;
 function verFoto(i) {
   fotoActual = (i + fotos.length) % fotos.length;
@@ -175,7 +175,7 @@ function pintarTabla() {
 }
 
 // Las secciones aparecen solas cuando datos.js tiene con qué llenarlas
-for (const [id, hay] of [['resultados', partidos.length], ['plantilla', jugadores.length], ['estadisticas', fieles.length || partidos.length]])
+for (const [id, hay] of [['resultados', partidos.length], ['plantilla', jugadores.length], ['fotos', fotos.length], ['estadisticas', fieles.length || partidos.length]])
   if (!hay) { $('#' + id).hidden = true; $(`.enlaces [href="#${id}"]`).hidden = true; }
 
 document.addEventListener('click', e => {

@@ -5,7 +5,7 @@
 //            ronda: "Fase de grupos", "Cuartos", "Semifinal", "Final" (subcampeones) o "Campeones". null = se está jugando.
 //            jugadores: lista de ids de quienes estuvieron: ["asad", "adam"]
 //            Opcional, aplazadas: "las jornadas 1, 2 y 3" (partidos que aún no se han jugado)
-//            Opcional, fotos: [["liga-26/1", "Celebración contra Shishi"]] (archivo img/fotos/liga-26/1.webp y texto; el texto se puede omitir)
+//            Opcional, fotos: [["liga-26/1", 1200, 1600, "Jornada 4"]]: archivo img/fotos/liga-26/1.webp (y 1-m.webp, en pequeño), ancho, alto y texto (el texto se puede omitir)
 // PARTIDOS   Dentro de cada torneo: {fase: "Jornada 1", gf: 2, gc: 1}. gf son nuestros goles y gc los del rival.
 //            Opcional: rival: "Nombre", escudo: "nombre" (archivo img/rivales/nombre.webp), penaltis: [nuestros, suyos] (o "ganado" / "perdido" si no se sabe la tanda),
 //            goles: {asad: 2, ibra: 1}, mvp: "asad", porConfirmar: true (marcador provisional)
@@ -46,6 +46,16 @@ const DATOS = {
         {fase: "Cuartos", rival: "Masacre FC", escudo: "masacre", gf: 1, gc: 4}
       ]},
     {nombre: "Torrija League", fecha: "2026-07-21", ronda: "Semifinal",
+      fotos: [
+        ["torrija-2026/1", 1600, 1062, "Jornada 1 contra Omerta FC"],
+        ["torrija-2026/2", 1600, 1062, "Jornada 1 contra Omerta FC"],
+        ["torrija-2026/3", 1600, 1063, "Jornada 2 contra El Pozo VFB"],
+        ["torrija-2026/4", 1200, 1600, "Jornada 3 contra Masacre FC"],
+        ["torrija-2026/5", 1600, 1063, "Cuartos contra Renegados FC"],
+        ["torrija-2026/6", 1600, 1063, "Cuartos contra Renegados FC"],
+        ["torrija-2026/7", 1600, 1067, "Semifinal contra Los Titis"],
+        ["torrija-2026/8", 1600, 1067, "Semifinal contra Los Titis"]
+      ],
       jugadores: ["adam", "asad", "anas", "ibra", "reda", "munim", "hamit", "saife", "mohitas", "junior", "luchi"],
       partidos: [
         {fase: "Jornada 1", rival: "Omerta FC", escudo: "omerta", gf: 10, gc: 0, goles: {mohitas: 3, asad: 2, ibra: 2, anas: 2, junior: 1}, mvp: "mohitas"},
@@ -56,6 +66,14 @@ const DATOS = {
         {fase: "Semifinal", rival: "Los Titis", escudo: "los-titis", gf: 3, gc: 5, goles: {luchi: 2, mohitas: 1}}
       ]},
     {nombre: "Torrija League - Polvorón Cup", fecha: "2026-12-26", ronda: "Fase de grupos",
+      fotos: [
+        ["polvoron-2026/1", 1600, 1067, "Jornada 1 contra La Pampara FC"],
+        ["polvoron-2026/2", 1179, 1572, "Jornada 1 contra La Pampara FC"],
+        ["polvoron-2026/3", 1600, 1066],
+        ["polvoron-2026/4", 1600, 1063],
+        ["polvoron-2026/5", 1600, 1066],
+        ["polvoron-2026/6", 1200, 1600]
+      ],
       jugadores: ["adam", "asad", "anas", "munim", "ibra", "isma", "nassim", "saife", "risco", "junior", "sohaib"],
       partidos: [
         {fase: "Jornada 1", rival: "La Pampara FC", escudo: "la-pampara", gf: 2, gc: 3, goles: {junior: 1, nassim: 1}},
@@ -63,6 +81,14 @@ const DATOS = {
         {fase: "Jornada 3", rival: "Frontón United", escudo: "fronton-united", gf: 10, gc: 7, goles: {munim: 2, nassim: 2, asad: 1, anas: 1, ibra: 1, isma: 1, risco: 1, adam: 1}}
       ]},
     {nombre: "Liga social", fecha: "2026", temporada: "26/27", ronda: null,
+      fotos: [
+        ["liga-26/1", 1200, 1600, "Jornada 4 contra Amazones FC"],
+        ["liga-26/2", 1600, 1200, "Jornada 4 contra Amazones FC"],
+        ["liga-26/3", 1600, 1273, "Jornada 5 contra Colme Leyendas"],
+        ["liga-26/4", 1600, 1200, "Jornada 6 contra Finitos de Córdoba"],
+        ["liga-26/5", 1600, 1288, "Jornada 6 contra Finitos de Córdoba"],
+        ["liga-26/6", 1265, 1600, "Jornada 7 contra Los Jays"]
+      ],
       jugadores: ["adam", "asad", "nassim", "munim", "ibra", "anas", "reda", "isma", "saife", "hamit", "mimet", "sohaib"],
       aplazadas: "las jornadas 1, 2 y 3",
       partidos: [
