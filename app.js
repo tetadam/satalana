@@ -90,7 +90,7 @@ function marcador(p) {
   return `<li class="partido"><p class="fase">${esc(p.fase)}</p>
     <div class="cruce">${nuestro}<div class="tanteo"><b>${esc(p.gf)}-${esc(p.gc)}</b><span class="${s}">${NOMBRE[s]}</span></div>${equipoEnMarcador(suyo, p.rival || 'Rival')}</div>
     ${tanda || p.porConfirmar ? `<p class="fase">${esc([tanda, p.porConfirmar && 'marcador provisional'].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase()))}</p>` : ''}
-    ${autores || p.mvp ? `<p class="autores">${autores ? `<span><strong>Goles:</strong> ${esc(autores)}</span>` : ''}${p.mvp ? `<span><strong>MVP:</strong> ${esc(nombre(p.mvp))}</span>` : ''}</p>` : ''}</li>`;
+    ${autores || p.mvp || p.definitivo ? `<p class="autores">${p.definitivo ? `<span><strong>Penalti definitivo:</strong> ${esc(nombre(p.definitivo))}</span>` : ''}${autores ? `<span><strong>Goles:</strong> ${esc(autores)}</span>` : ''}${p.mvp ? `<span><strong>MVP:</strong> ${esc(nombre(p.mvp))}</span>` : ''}</p>` : ''}</li>`;
 }
 function detalle(t) {
   const b = balance(t.partidos);

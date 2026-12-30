@@ -7,7 +7,7 @@
 //            Opcional, aplazadas: "las jornadas 1, 2 y 3" (partidos que aún no se han jugado)
 //            Opcional, fotos: [["liga-26/1", 1200, 1600, "Jornada 4"]]: archivo img/fotos/liga-26/1.webp (y 1-m.webp, en pequeño), ancho, alto y texto (el texto se puede omitir)
 // PARTIDOS   Dentro de cada torneo: {fase: "Jornada 1", gf: 2, gc: 1}. gf son nuestros goles y gc los del rival.
-//            Opcional: rival: "Nombre", escudo: "nombre" (archivo img/rivales/nombre.webp), penaltis: [nuestros, suyos] (o "ganado" / "perdido" si no se sabe la tanda),
+//            Opcional: rival: "Nombre", escudo: "nombre" (archivo img/rivales/nombre.webp), penaltis: [nuestros, suyos] (o "ganado" / "perdido" si no se sabe la tanda), definitivo: "anas" (quien metió el último penalti; no suma en sus goles),
 //            goles: {asad: 2, ibra: 1}, mvp: "asad", porConfirmar: true (marcador provisional)
 // JUGADORES  {id: "asad", nombre: "Asad"}. Opcional: dorsal: 56, posicion: "Portero", cargo: "Presidente".
 //            Opcional, foto: true: su cromo lleva la foto img/cromos/asad.webp (640 x 896); sin foto, lleva la camiseta.
@@ -45,7 +45,7 @@ const DATOS = {
       jugadores: ["adam", "asad", "anas", "mohitas", "iker", "ibra", "nassim", "ayoub-elh", "munim", "yago", "ayoub-mn"],
       partidos: [
         {fase: "Fase de grupos", rival: "UD Domingueros", escudo: "domingueros", gf: 2, gc: 2, penaltis: [1, 3]},
-        {fase: "Fase de grupos", rival: "Castizos FC", escudo: "castizos", gf: 3, gc: 3, penaltis: "perdido"},
+        {fase: "Fase de grupos", rival: "Castizos FC", escudo: "castizos", gf: 3, gc: 3, penaltis: "ganado", definitivo: "anas"},
         {fase: "Fase de grupos", rival: "Chavitos FC", escudo: "chavitos", gf: 5, gc: 1},
         {fase: "Cuartos", rival: "Masacre FC", escudo: "masacre", gf: 1, gc: 4}
       ]},

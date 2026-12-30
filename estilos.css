@@ -77,7 +77,7 @@ h1 span{display:inline-block}
 .partidos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
 .partido{border:0;border-radius:26px;background:var(--claro);padding:16px 14px 18px;text-align:center}.partido p{margin:0;font-size:14px;line-height:1.4}.fase{color:var(--suave)}.cruce+.fase{margin-top:8px}
 .cruce{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start;margin-top:8px}
-.equipo img,.equipo svg{display:block;width:68px;height:68px;object-fit:contain;margin:0 auto 6px}.equipo b{display:block;font-size:16px;line-height:1.2;overflow-wrap:break-word}
+.equipo img,.equipo svg{display:block;width:68px;height:68px;object-fit:contain;margin:0 auto 6px}.equipo b{display:block;font-size:16px;line-height:1.2;overflow-wrap:break-word}#ficha .equipo b{font-size:14px}
 .tanteo{padding-top:8px}.tanteo b{display:block;font-size:38px;font-weight:850;font-stretch:108%;letter-spacing:-.04em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}.tanteo span{display:inline-block;margin-top:8px;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600}#ficha .p,#resultados .p{background:#fff}
 .partido .autores{margin-top:12px;padding-top:10px;border-top:1px solid var(--linea)}.autores span{display:block}
 
