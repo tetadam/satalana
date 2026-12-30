@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&text=%D8%B3%D8%A8%D8%B9&display=swap">
-<link rel="stylesheet" href="estilos.css?v=38a39f48">
+<link rel="stylesheet" href="estilos.css?v=458939cd">
 <script>
 // Movimiento solo si el visitante no ha pedido reducirlo; si algo falla, se enseña todo sin animar
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -89,8 +89,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 
 <section id="estadisticas"><div class="ancho">
   <h2>Los números del equipo</h2>
+  <div id="conRecords"><h3>Récords</h3><div id="marcas"></div><dl id="records"></dl><p class="nota" id="recordsNota"></p></div>
   <h3>Los que más torneos han jugado</h3><ul id="fieles"></ul>
-  <div class="dos" id="conPartidos"><div><h3>Balance de partidos</h3><div id="balance"></div></div><div><h3>Récords</h3><dl id="records"></dl></div></div>
+  <div id="conPartidos"><h3>Balance de partidos</h3><div id="balance"></div></div>
   <div id="conGoles"><h3>Goleadores y MVP</h3><p class="intro" id="cuales"></p>
   <div class="scroll"><table id="tabla"><thead></thead><tbody></tbody></table></div></div>
 </div></section>
@@ -119,5 +120,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <dialog id="ficha" aria-labelledby="fichaNombre"></dialog>
 <dialog id="album" aria-labelledby="cromoNombre"></dialog>
 <dialog id="visor" aria-label="Foto en grande"><img alt=""><p></p><div><button data-v="-1">Anterior</button><button data-v="0">Cerrar</button><button data-v="1">Siguiente</button></div></dialog>
-<script src="datos.js?v=35c14d0d"></script><script src="app.js?v=666c2288"></script>
+<script src="datos.js?v=35c14d0d"></script><script src="app.js?v=d4b76141"></script>
 </body></html>

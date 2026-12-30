@@ -204,13 +204,40 @@ const huecos = torneos.filter(t => !t.partidos.length).map(t => `${t.nombre} de 
 const dudosos = partidos.filter(p => p.porConfirmar).map(p => `${p.gf}-${p.gc} contra ${p.rival || 'rival sin apuntar'}`);
 const avisos = [huecos.length && `Faltan por apuntar: ${lista(huecos)}.`, dudosos.length && `Marcador provisional: ${lista(dudosos)}.`, partidos.some(p => p.penaltis) && 'Los partidos decididos en penaltis cuentan como empate.'].filter(Boolean).map(esc).join(' ');
 $('#balance').innerHTML = partidos.length ? ['barra', 'ley'].map(c => `<div class="${c}">${['g', 'e', 'p'].filter(k => total[k]).map(k => `<span${c === 'barra' ? ` class="${k}"` : ''} style="flex:${total[k]} 1 0">${c === 'barra' ? total[k] : { g: 'Victorias', e: 'Empates', p: 'Derrotas' }[k]}</span>`).join('')}</div>`).join('') + `<p class="intro">${partidos.length} partidos, ${suma(partidos, p => p.gf)} goles a favor y ${suma(partidos, p => p.gc)} en contra.</p><p class="nota">${avisos}</p>` : '';
-const lider = k => { const m = Math.max(0, ...fichas.map(f => f[k])); return m ? `${fichas.filter(f => f[k] === m).map(f => f.nombre).join(', ')} (${m})` : null; };
-const mejor = Math.max(...torneos.map(nivel));
+// Récords: si hay empate salen todos los que comparten la marca; con un solo líder, sale su foto
+const maximo = (xs, f) => { const m = Math.max(0, ...xs.map(f)); return { n: m, quienes: m ? xs.filter(x => f(x) === m) : [] }; };
+const nombres = xs => lista([...new Set(xs)]);
+const donde = t => `${t.nombre.split(' - ').at(-1)} ${anio(t)}`;
+const siguientes = k => fichas.filter(f => f[k] && f[k] < maximo(fichas, x => x[k]).n).sort((a, b) => b[k] - a[k]).slice(0, 2).map(f => `${f.nombre} (${f[k]})`);
+function marca(clase, titulo, k, unidad, texto) {
+  const { n, quienes } = maximo(fichas, f => f[k]);
+  if (!n) return '';
+  const solo = quienes.length === 1 && quienes[0], foto = solo?.foto && clase !== 'fiel7';
+  const dentro = `${foto ? `<img src="img/cromos/${esc(solo.id)}.webp" width="640" height="896" loading="lazy" alt="">` : ''}<small>${titulo}</small><b>${n} <i>${unidad(n)}</i></b><strong>${esc(nombres(quienes.map(f => f.nombre)))}</strong>${texto ? `<span>${esc(texto(n))}</span>` : ''}`;
+  return solo ? `<button class="marca-r ${clase}${foto ? ' confoto' : ''}" data-j="${esc(solo.id)}">${dentro}</button>` : `<div class="marca-r ${clase}">${dentro}</div>`;
+}
 const goleada = partidos.filter(p => p.gf > p.gc).sort((a, b) => (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf)[0];
-$('#records').innerHTML = [['Mejor resultado', mejor >= 0 && `${resultado({ ronda: RONDAS[mejor] })} (${torneos.filter(t => nivel(t) === mejor).map(anio).join(', ')})`],
-  ['Mayor victoria', goleada && `${goleada.gf}-${goleada.gc}${goleada.rival ? ` a ${goleada.rival}` : ''} (${anio(goleada.torneo)})`],
-  ['Máximo goleador', lider('goles')], ['Más veces MVP', lider('mvp')]]
-  .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+const segundos = siguientes('goles');
+$('#marcas').innerHTML = marca('gol', 'Máximo goleador', 'goles', n => n === 1 ? 'gol' : 'goles', segundos.length && (() => `Le siguen ${lista(segundos)}`))
+  + marca('mejor', 'Más veces MVP', 'mvp', () => 'MVP')
+  + marca('fiel7', 'Más torneos jugados', 'torneos', n => n === 1 ? 'torneo' : 'torneos', n => n === torneos.length ? 'No se ha perdido ninguno' : `De ${torneos.length} en total`)
+  + (goleada ? `<div class="marca-r paliza"><small>Mayor goleada</small><div><img src="img/leon.webp" width="712" height="750" loading="lazy" alt=""><b>${goleada.gf}-${goleada.gc}</b>${goleada.escudo ? `<img src="img/rivales/${esc(goleada.escudo)}.webp" width="192" height="192" loading="lazy" alt="">` : escudoVacio}</div><strong>${goleada.rival ? `Contra ${esc(goleada.rival)}` : 'Satalana'}</strong><span>${esc(donde(goleada.torneo))}</span></div>` : '');
+// La racha se cuenta dentro de cada competición, porque la liga se juega a la vez que otros torneos
+let racha = { n: 0 };
+for (const t of torneos) { let n = 0; for (const p of t.partidos) { n = p.gf > p.gc ? n + 1 : 0; if (n > racha.n) racha = { n, t }; } }
+const enTorneo = maximo(fichas.flatMap(j => j.hist.map(h => ({ j, ...h }))), x => x.goles);
+const enPartido = maximo(partidos.flatMap(p => Object.entries(p.goles || {}).map(([id, n]) => ({ id, n }))), x => x.n);
+const locura = maximo(partidos, p => p.gf + p.gc);
+const mejor = Math.max(...torneos.map(nivel));
+$('#records').innerHTML = [['Mejor resultado', mejor >= 0 && `${resultado({ ronda: RONDAS[mejor] })}`, torneos.filter(t => nivel(t) === mejor).map(donde)],
+  ['Más goles en un torneo', enTorneo.n && `${nombres(enTorneo.quienes.map(x => x.j.nombre))} (${enTorneo.n})`, enTorneo.quienes.map(x => donde(x.t))],
+  ['Más goles en un partido', enPartido.n && `${nombres(enPartido.quienes.map(x => nombre(x.id)))} (${enPartido.n})`],
+  ['Victorias seguidas', racha.n > 1 && `${racha.n}`, racha.t && [donde(racha.t)]],
+  ['Partido con más goles', locura.n && nombres(locura.quienes.map(p => `${p.gf}-${p.gc}${p.rival ? ` contra ${p.rival}` : ''}`)), locura.quienes.map(p => donde(p.torneo))]]
+  .filter(r => r[1]).map(([k, v, d]) => `<div><dt>${k}</dt><dd>${esc(v)}${d?.length ? `<small>${esc(nombres(d))}</small>` : ''}</dd></div>`).join('');
+const conG = partidos.filter(p => p.goles).length, conM = partidos.filter(p => p.mvp).length;
+$('#recordsNota').textContent = conG < partidos.length || conM < partidos.length ? `De los ${partidos.length} partidos, tenemos los goleadores de ${conG} y el MVP de ${conM}. Los récords de jugadores salen de esos.` : '';
+$('#conRecords').hidden = !partidos.length;
 
 const COLS = [['nombre', 'Jugador'], ['torneos', 'Torneos'], ['goles', 'Goles'], ['mvp', 'MVP']];
 const apuntados = torneos.filter(conGoleadores);
@@ -273,7 +300,7 @@ if (raiz.classList.contains('mov')) {
     e.target.classList.add('ve');
     if (e.target.id === 'cifras') e.target.querySelectorAll('dd').forEach(contar);
   }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('h2, .intro, .tarjeta, .origen > article, .bloque > h3, #listaResultados .partido, #recorrido > li, .filtros, #jugadores, #fieles > li, figure, .apoyos li, #cifras').forEach(e => { e.classList.add('sube'); vista.observe(e); });
+  document.querySelectorAll('h2, .intro, .tarjeta, .origen > article, .bloque > h3, #listaResultados .partido, #recorrido > li, .filtros, #jugadores, #marcas > *, #fieles > li, figure, .apoyos li, #cifras').forEach(e => { e.classList.add('sube'); vista.observe(e); });
 
   // Capas que se mueven con la página: el león, el lema y la barra de avance
   const lema = $('.lema'), tarjetas = [...document.querySelectorAll('#recorrido > li')];
