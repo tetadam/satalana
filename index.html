@@ -6,7 +6,7 @@
 <link rel="icon" href="img/escudo-mini.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
-<link rel="stylesheet" href="estilos.css?v=24179a0a">
+<link rel="stylesheet" href="estilos.css?v=fe482bc6">
 <script>
 // Movimiento solo si el visitante no ha pedido reducirlo; si algo falla, se enseña todo sin animar
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -64,6 +64,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   <div id="listaResultados"></div>
 </div></section>
 
+<section id="fotos" hidden><div class="ancho">
+  <h2>Fotos del equipo</h2><p class="intro">Torneo a torneo, del más reciente al más antiguo. Pulsa una foto para verla en grande.</p>
+  <div id="galeria"></div>
+</div></section>
+
 <section id="plantilla"><div class="ancho">
   <h2>Quiénes han vestido la camiseta</h2>
   <div class="filtros"><div role="group" aria-label="Filtrar jugadores" id="estado"><button data-f="actuales">Actuales</button><button data-f="antiguos">Antiguos</button><button data-f="todos">Todos</button></div>
@@ -101,5 +106,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </main>
 <footer><div class="ancho"><strong data-equipo></strong><span>Hecha por tete (Adam)</span><a href="https://www.instagram.com/satalana.cf/">Instagram</a><a href="#inicio">Volver arriba</a></div></footer>
 <dialog id="ficha" aria-labelledby="fichaNombre"></dialog>
-<script src="datos.js?v=a8902c2e"></script><script src="app.js?v=dfcaec7a"></script>
+<dialog id="visor" aria-label="Foto en grande"><img alt=""><p></p><div><button data-v="-1">Anterior</button><button data-v="0">Cerrar</button><button data-v="1">Siguiente</button></div></dialog>
+<script src="datos.js?v=9099dc30"></script><script src="app.js?v=7d6613f7"></script>
 </body></html>

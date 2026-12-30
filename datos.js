@@ -5,6 +5,7 @@
 //            ronda: "Fase de grupos", "Cuartos", "Semifinal", "Final" (subcampeones) o "Campeones". null = se está jugando.
 //            jugadores: lista de ids de quienes estuvieron: ["asad", "adam"]
 //            Opcional, aplazadas: "las jornadas 1, 2 y 3" (partidos que aún no se han jugado)
+//            Opcional, fotos: [["liga-26/1", "Celebración contra Shishi"]] (archivo img/fotos/liga-26/1.webp y texto; el texto se puede omitir)
 // PARTIDOS   Dentro de cada torneo: {fase: "Jornada 1", gf: 2, gc: 1}. gf son nuestros goles y gc los del rival.
 //            Opcional: rival: "Nombre", escudo: "nombre" (archivo img/rivales/nombre.webp), penaltis: [nuestros, suyos] (o "ganado" / "perdido" si no se sabe la tanda),
 //            goles: {asad: 2, ibra: 1}, mvp: "asad", porConfirmar: true (marcador provisional)

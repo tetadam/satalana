@@ -87,6 +87,21 @@ $('#recorrido').innerHTML = torneos.map((t, i) => {
 $('#listaResultados').innerHTML = torneos.filter(t => t.partidos.length).reverse().map(t => `<section class="bloque" aria-label="${esc(t.nombre)} ${esc(anio(t))}">
   <h3>${esc(t.nombre)} <span>${esc(anio(t))}</span></h3><p>${esc(resultado(t))}${t.aplazadas ? `. Aplazadas: ${esc(t.aplazadas)}` : ''}</p>
   <ul class="partidos">${t.partidos.map(marcador).join('')}</ul></section>`).join('');
+// Fotos, del torneo más reciente al más antiguo; la sección no sale mientras no haya ninguna
+const fotos = torneos.filter(t => t.fotos?.length).reverse().flatMap(t => t.fotos.map(([archivo, texto]) => ({ archivo, t, texto: texto || `${t.nombre} ${anio(t)}` })));
+$('#fotos').hidden = !fotos.length;
+$('#galeria').innerHTML = [...new Set(fotos.map(f => f.t))].map(t => `<section class="bloque" aria-label="Fotos de ${esc(t.nombre)} ${esc(anio(t))}">
+  <h3>${esc(t.nombre)} <span>${esc(anio(t))}</span></h3>
+  <div class="mosaico">${fotos.map((f, i) => f.t === t ? `<button data-foto="${i}"><img src="img/fotos/${esc(f.archivo)}.webp" loading="lazy" alt="${esc(f.texto)}"></button>` : '').join('')}</div></section>`).join('');
+let fotoActual = 0;
+function verFoto(i) {
+  fotoActual = (i + fotos.length) % fotos.length;
+  const f = fotos[fotoActual], v = $('#visor');
+  v.querySelector('img').src = `img/fotos/${f.archivo}.webp`;
+  v.querySelector('img').alt = v.querySelector('p').textContent = f.texto;
+  if (!v.open) v.showModal();
+}
+$('#visor').addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) verFoto(fotoActual + d); });
 // Clasificación de la liga: se omite si datos.js no la trae
 const liga = DATOS.clasificacion;
 $('#liga').hidden = $('#puesto').hidden = !liga;
@@ -164,9 +179,12 @@ for (const [id, hay] of [['resultados', partidos.length], ['plantilla', jugadore
   if (!hay) { $('#' + id).hidden = true; $(`.enlaces [href="#${id}"]`).hidden = true; }
 
 document.addEventListener('click', e => {
+  if (e.target.id === 'visor') return e.target.close();
   if (e.target.id === 'ficha' || e.target.id === 'cerrar') return $('#ficha').close();
   const d = e.target.closest('button')?.dataset;
   if (!d) return;
+  if (d.foto) verFoto(+d.foto);
+  if (d.v) +d.v ? verFoto(fotoActual + +d.v) : $('#visor').close();
   if (d.f) { filtro = d.f; $('#jugadores').classList.remove('quieto'); pintarPlantilla(); }
   if (d.t) abrirTorneo(torneos[d.t]);
   if (d.j) abrirFicha(d.j);
