@@ -6,7 +6,8 @@
 <link rel="icon" href="img/escudo-mini.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
-<link rel="stylesheet" href="estilos.css?v=b24f0b39">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&text=%D8%B3%D8%A8%D8%B9&display=swap">
+<link rel="stylesheet" href="estilos.css?v=faa966b8">
 <script>
 // Movimiento solo si el visitante no ha pedido reducirlo; si algo falla, se enseña todo sin animar
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -38,7 +39,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 
 <p id="aviso" hidden>Datos de ejemplo: los torneos, jugadores y resultados que ves todavía no son los del equipo.</p>
 <header><nav><a class="marca" href="#inicio" aria-label="Inicio"><img src="img/leon.webp" width="712" height="750" alt=""></a>
-<div class="enlaces"><a href="#torneos">Torneos</a><a href="#resultados">Resultados</a><a href="#fotos">Fotos</a><a href="#plantilla">Plantilla</a><a href="#estadisticas">Números</a><a href="#equipacion">Camisetas</a></div></nav></header>
+<div class="enlaces"><a href="#historia">Historia</a><a href="#torneos">Torneos</a><a href="#resultados">Resultados</a><a href="#fotos">Fotos</a><a href="#plantilla">Plantilla</a><a href="#estadisticas">Números</a><a href="#equipacion">Camisetas</a></div></nav></header>
 
 <main>
 <section class="portada" id="inicio">
@@ -53,6 +54,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <section id="liga"><div class="ancho">
   <h2>Así va la liga</h2><p class="intro" id="ligaResumen"></p>
   <div class="tarjeta"><table id="ligaTabla"></table></div><p class="nota" id="ligaFecha"></p>
+</div></section>
+
+<section id="historia"><div class="ancho">
+  <h2>De dónde venimos</h2><p class="intro">El nombre, el rosa y el león son cosa de Asad, nuestro presidente.</p>
+  <div class="origen">
+    <article><h3>«Oh, Satalana»</h3><p>El nombre viene de una canción que se llama así, Satalana. Asad se inspiró en ella para bautizar al equipo.</p></article>
+    <article><h3>Rosa Papasitos</h3><p>El color viene de los Papasitos Diabólicos, el clan de los personajes de Spursito, JCorko y compañía en Marbella Vice, la serie de roleplay de GTA. Su color era el rosa, y ahora es el nuestro.</p></article>
+    <article class="sba3"><img src="img/leon.webp" width="712" height="750" loading="lazy" alt=""><div><h3><span lang="ar" dir="rtl">سبع</span> <span>SBA3</span></h3><p>Llevamos un león en el escudo porque somos unos sbu3as. En árabe, león se dice <i>sba3</i>: el 3 es la letra <span lang="ar">ع</span> escrita con nuestro teclado.</p></div></article>
+  </div>
 </div></section>
 
 <section id="torneos"><div class="ancho">
@@ -109,5 +119,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <dialog id="ficha" aria-labelledby="fichaNombre"></dialog>
 <dialog id="album" aria-labelledby="cromoNombre"></dialog>
 <dialog id="visor" aria-label="Foto en grande"><img alt=""><p></p><div><button data-v="-1">Anterior</button><button data-v="0">Cerrar</button><button data-v="1">Siguiente</button></div></dialog>
-<script src="datos.js?v=7cfff101"></script><script src="app.js?v=f76c5760"></script>
+<script src="datos.js?v=7cfff101"></script><script src="app.js?v=cee6e86e"></script>
 </body></html>

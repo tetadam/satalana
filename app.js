@@ -273,7 +273,7 @@ if (raiz.classList.contains('mov')) {
     e.target.classList.add('ve');
     if (e.target.id === 'cifras') e.target.querySelectorAll('dd').forEach(contar);
   }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('h2, .intro, .tarjeta, .bloque > h3, #listaResultados .partido, #recorrido > li, .filtros, #jugadores, #fieles > li, figure, .apoyos li, #cifras').forEach(e => { e.classList.add('sube'); vista.observe(e); });
+  document.querySelectorAll('h2, .intro, .tarjeta, .origen > article, .bloque > h3, #listaResultados .partido, #recorrido > li, .filtros, #jugadores, #fieles > li, figure, .apoyos li, #cifras').forEach(e => { e.classList.add('sube'); vista.observe(e); });
 
   // Capas que se mueven con la página: el león, el lema y la barra de avance
   const lema = $('.lema'), tarjetas = [...document.querySelectorAll('#recorrido > li')];

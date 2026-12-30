@@ -46,6 +46,14 @@ h1 span{display:inline-block}
 #ligaTabla td:nth-child(2){font-weight:600}#ligaTabla td span{display:flex;align-items:center;gap:12px;line-height:1.2}#ligaTabla img,#ligaTabla svg{flex:none;width:36px;height:36px;object-fit:contain}#ligaTabla td b{font-size:19px;font-weight:850}#ligaTabla tbody tr:last-child td{border:0}
 #ligaTabla .propio td{background:var(--rosa);border-color:var(--rosa);font-weight:800}#ligaTabla .propio td:first-child{border-radius:18px 0 0 18px}#ligaTabla .propio td:last-child{border-radius:0 18px 18px 0}
 
+/* Historia del club */
+#historia{background:var(--rosa)}#historia .intro{color:var(--negro);font-size:clamp(18px,1.8vw,22px)}
+.origen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(28px,6vw,90px)}.origen p{margin:0;max-width:46ch;font-size:18px}
+.origen h3{font-size:clamp(33px,4.3vw,60px);letter-spacing:-.05em;margin:0 0 14px}
+.sba3{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,72px);padding:clamp(26px,4vw,56px);border-radius:36px;background:var(--negro);color:#fff}
+.sba3 img{width:100%;max-width:380px;height:auto;margin:auto;filter:drop-shadow(0 0 2px var(--rosa)) drop-shadow(0 0 34px #ff5a9966)}
+.sba3 h3{display:flex;flex-wrap:wrap;align-items:center;gap:0 .3em;font-size:clamp(56px,8.4vw,124px);color:var(--rosa)}.sba3 [lang=ar]{font-family:Alexandria,system-ui,sans-serif;font-weight:800;letter-spacing:0}.sba3 h3 [lang=ar]{line-height:1.5;color:#fff}.sba3 i{font-style:normal;font-weight:700}
+
 /* Torneos */
 #torneos{background:var(--negro);color:#fff;padding-top:clamp(56px,8vw,110px)}#torneos .intro{color:var(--humo)}
 #recorrido{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;perspective:1400px}
@@ -161,7 +169,7 @@ dialog>button{position:sticky;bottom:0;width:100%;margin-top:22px;border:0;borde
 .mov .lema span:first-child{transform:translateX(calc((var(--l,1) - 1)*70vw))}.mov .lema span:last-child{transform:translateX(calc((1 - var(--l,1))*70vw))}
 .mov dialog[open]{animation:entra .4s var(--curva)}.mov #album[open] .cromo:not(.dorso) .brillo{animation:destello 1.3s .25s ease-out}@keyframes destello{from{opacity:.9;background-position:100% 0}to{opacity:0;background-position:0% 0}}
 
-@media(max-width:1000px){#recorrido{grid-template-columns:repeat(2,minmax(0,1fr))}#recorrido .top{grid-column:auto}.top::after{width:160px;right:-26px;top:-4px}#recorrido strong{font-size:clamp(28px,4.4vw,38px)!important}#recorrido .vivo{grid-column:1/-1;min-height:210px}#recorrido .top button{align-self:stretch}#recorrido .top strong{font-size:clamp(27px,4vw,38px)!important}.top .camino,.top .extremos{width:100%}}
+@media(max-width:1000px){.enlaces [href="#historia"]{display:none}#recorrido{grid-template-columns:repeat(2,minmax(0,1fr))}#recorrido .top{grid-column:auto}.top::after{width:160px;right:-26px;top:-4px}#recorrido strong{font-size:clamp(28px,4.4vw,38px)!important}#recorrido .vivo{grid-column:1/-1;min-height:210px}#recorrido .top button{align-self:stretch}#recorrido .top strong{font-size:clamp(27px,4vw,38px)!important}.top .camino,.top .extremos{width:100%}}
 @media(max-width:640px){
   html{scroll-padding-top:24px}section{padding-block:76px}
   header{top:auto;bottom:max(12px,env(safe-area-inset-bottom,0px))}nav{padding:5px}.marca{display:none}.enlaces a{padding:0 8px;font-size:13px;min-height:46px}
@@ -171,7 +179,7 @@ dialog>button{position:sticky;bottom:0;width:100%;margin-top:22px;border:0;borde
   .mov #recorrido li.sube{opacity:1;translate:none}#recorrido h3{font-size:22px}#recorrido strong{font-size:clamp(34px,11vw,48px)!important}#recorrido .top strong{font-size:clamp(27px,8.9vw,48px)!important}#recorrido .top{overflow:clip;position:sticky;background:linear-gradient(135deg,#ff86b5,var(--rosa) 60%)}.top::after{width:200px;top:16px;right:-40px}#recorrido .vivo{min-height:min(62svh,430px);background:var(--negro)}
   #resultados{border-radius:34px 34px 0 0}#estado{width:100%}#estado button{flex:1;padding:0}input{flex:1 1 100%}#jugadores{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .ancha{display:none}#ligaTabla th,#ligaTabla td{padding:0 5px;height:52px;font-size:15px}#ligaTabla th:nth-child(2),#ligaTabla td:nth-child(2){width:auto}#ligaTabla td span{gap:8px}#ligaTabla img,#ligaTabla svg{width:28px;height:28px}.tarjeta{border-radius:26px}
-  .dos,.kits,.apoyos{grid-template-columns:minmax(0,1fr)}.mosaico{--alto:104px;gap:8px}.mosaico button{border-radius:16px}.enlaces [href="#fotos"]{display:none}.apoyos a{min-height:330px;padding:24px;border-radius:30px}.apoyos img{height:186px}.apoyos .zeta{height:104px}.apoyos .nuestro a{min-height:290px}.apoyos .nuestro img{height:170px;top:16px;right:-14px;translate:none}figure+figure{margin-top:34px}.fiel b{line-height:44px;padding:0 16px}td small{display:block;margin:0}#tabla{font-size:13px}#tabla th,#tabla td{padding:0 3px}
+  .dos,.kits,.apoyos{grid-template-columns:minmax(0,1fr)}.mosaico{--alto:104px;gap:8px}.mosaico button{border-radius:16px}.enlaces [href="#fotos"]{display:none}.origen{grid-template-columns:minmax(0,1fr)}.sba3{grid-template-columns:minmax(0,1fr);border-radius:30px}.sba3 img{max-width:210px}.apoyos a{min-height:330px;padding:24px;border-radius:30px}.apoyos img{height:186px}.apoyos .zeta{height:104px}.apoyos .nuestro a{min-height:290px}.apoyos .nuestro img{height:170px;top:16px;right:-14px;translate:none}figure+figure{margin-top:34px}.fiel b{line-height:44px;padding:0 16px}td small{display:block;margin:0}#tabla{font-size:13px}#tabla th,#tabla td{padding:0 3px}
   footer{padding-bottom:104px}
 }
 @media(max-width:379px){.enlaces a{padding:0 6px}}
