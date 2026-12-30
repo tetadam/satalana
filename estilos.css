@@ -52,7 +52,7 @@ h1 span{display:inline-block}
 .origen h3{font-size:clamp(33px,4.3vw,60px);letter-spacing:-.05em;margin:0 0 14px}
 .sba3{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,72px);padding:clamp(26px,4vw,56px);border-radius:36px;background:var(--negro);color:#fff}
 .sba3 img{width:100%;max-width:380px;height:auto;margin:auto;filter:drop-shadow(0 0 2px var(--rosa)) drop-shadow(0 0 34px #ff5a9966)}
-.sba3 h3{display:flex;flex-wrap:wrap;align-items:center;gap:0 .3em;font-size:clamp(56px,8.4vw,124px);color:var(--rosa)}.sba3 [lang=ar]{font-family:Alexandria,system-ui,sans-serif;font-weight:800;letter-spacing:0}.sba3 h3 [lang=ar]{line-height:1.5;color:#fff}.sba3 i{font-style:normal;font-weight:700}
+.sba3 h3{display:flex;flex-wrap:wrap;align-items:center;gap:0 .3em;font-size:clamp(56px,8.4vw,124px);color:var(--rosa)}.sba3 [lang=ar]{font-family:Alexandria,system-ui,sans-serif;font-weight:800;letter-spacing:0}.sba3 h3 [lang=ar]{line-height:1.5;color:#fff}
 
 /* Torneos */
 #torneos{background:var(--negro);color:#fff;padding-top:clamp(56px,8vw,110px)}#torneos .intro{color:var(--humo)}
