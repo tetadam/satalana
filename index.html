@@ -6,7 +6,7 @@
 <link rel="icon" href="img/escudo-mini.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
-<link rel="stylesheet" href="estilos.css?v=7e2f6657">
+<link rel="stylesheet" href="estilos.css?v=b24f0b39">
 <script>
 // Movimiento solo si el visitante no ha pedido reducirlo; si algo falla, se enseña todo sin animar
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -45,6 +45,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   <div class="halo" aria-hidden="true"></div>
   <img class="leon" src="img/leon.webp" width="712" height="750" fetchpriority="high" alt="Escudo del equipo: un león negro con corona sobre una estrella rosa">
   <h1 data-equipo></h1>
+  <div id="proximo" hidden></div>
   <div class="pie"><div><a id="puesto" href="#liga"></a><p id="resumen"></p></div><dl id="cifras"></dl></div>
 </section>
 <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
@@ -108,5 +109,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <dialog id="ficha" aria-labelledby="fichaNombre"></dialog>
 <dialog id="album" aria-labelledby="cromoNombre"></dialog>
 <dialog id="visor" aria-label="Foto en grande"><img alt=""><p></p><div><button data-v="-1">Anterior</button><button data-v="0">Cerrar</button><button data-v="1">Siguiente</button></div></dialog>
-<script src="datos.js?v=9c388caa"></script><script src="app.js?v=e3691be7"></script>
+<script src="datos.js?v=7cfff101"></script><script src="app.js?v=f76c5760"></script>
 </body></html>

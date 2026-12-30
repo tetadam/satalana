@@ -50,6 +50,33 @@ $('#cifras').innerHTML = [['Competiciones', torneos.length], [veces('Campeones')
 
 $('#cinta').innerHTML = `<span>${'<b>Satalana somos todos</b><i>★</i>'.repeat(6)}</span>`.repeat(2);
 
+// Próximo partido: cuenta atrás hasta la hora de Madrid, se mire desde donde se mire
+const prox = DATOS.proximo;
+if (prox) {
+  const utc = new Date(`${prox.fecha}T${prox.hora}:00Z`);
+  const enMadrid = new Date(utc.toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).replace(' ', 'T') + 'Z');
+  const empieza = 2 * utc - enMadrid, DURA = 2 * 3600e3, caja = $('#proximo');
+  const semana = utc.toLocaleDateString('es-ES', { weekday: 'long', timeZone: 'UTC' });
+  const [, mes, d] = prox.fecha.split('-');
+  const escudo = prox.escudo ? `<img src="img/rivales/${esc(prox.escudo)}.webp" width="192" height="192" alt="">` : '';
+  caja.innerHTML = `<div class="cita"><span class="escudos" aria-hidden="true"><img src="img/leon.webp" width="712" height="750" alt="">${escudo}</span>
+    <p><small>Próximo partido, ${esc(prox.torneo)}</small><b>${prox.rival ? `Satalana - ${esc(prox.rival)}` : 'Satalana'}</b><time datetime="${new Date(empieza).toISOString()}">${semana.replace(/^./, c => c.toUpperCase())} ${+d} de ${MESES[mes - 1]}, ${esc(prox.hora)}</time></p></div>
+    <div class="reloj" role="timer"></div>`;
+  const reloj = caja.querySelector('.reloj');
+  let cada;
+  const tic = () => {
+    const falta = empieza - Date.now();
+    caja.hidden = falta <= -DURA;
+    if (caja.hidden) return clearInterval(cada);
+    if (falta <= 0) { reloj.innerHTML = '<strong>¡En juego!</strong>'; return; }
+    const s = Math.ceil(falta / 1000);
+    const partes = [[Math.floor(s / 86400), 'día', 'días'], [Math.floor(s / 3600) % 24, 'hora', 'horas'], [Math.floor(s / 60) % 60, 'min', 'min'], [s % 60, 'seg', 'seg']];
+    reloj.innerHTML = partes.map(([n, uno, varios], i) => `<span><b>${i ? String(n).padStart(2, '0') : n}</b>${n === 1 ? uno : varios}</span>`).join('');
+  };
+  tic();
+  cada = setInterval(tic, 1000);
+}
+
 // Torneos
 const nombre = id => porId[id]?.nombre || id;
 const equipoEnMarcador = (img, texto) => `<div class="equipo">${img}<b>${esc(texto)}</b></div>`;

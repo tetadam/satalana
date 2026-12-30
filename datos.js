@@ -11,9 +11,12 @@
 //            goles: {asad: 2, ibra: 1}, mvp: "asad", porConfirmar: true (marcador provisional)
 // JUGADORES  {id: "asad", nombre: "Asad"}. Opcional: dorsal: 56, posicion: "Portero", cargo: "Presidente".
 //            Opcional, foto: true: su cromo lleva la foto img/cromos/asad.webp (640 x 896); sin foto, lleva la camiseta.
+// PROXIMO    El siguiente partido; sale en la portada con cuenta atrás y desaparece solo dos horas después de empezar.
+//            fecha: "año-mes-día", hora: "20:00" (hora de Madrid), torneo: "Liga social". Opcional: rival y escudo. Si no hay partido: null.
 const DATOS = {
   ejemplo: false, // true muestra un aviso de que los datos no son reales
   equipo: { nombre: "SATALANA" },
+  proximo: {fecha: "2027-01-09", hora: "20:00", torneo: "Liga social", rival: "Shishi FC", escudo: "shishi"},
   torneos: [
     {nombre: "Torrija League - Polvorón Cup", fecha: "2023-12-23", ronda: "Cuartos",
       jugadores: ["izan", "asad", "nassim", "rubio", "chicho", "bili", "cham", "primo-cham", "susu", "matesanz", "alex-saiz", "sohaib", "ayoub-elh", "mohitas"],
