@@ -10,6 +10,7 @@
 //            Opcional: rival: "Nombre", escudo: "nombre" (archivo img/rivales/nombre.webp), penaltis: [nuestros, suyos] (o "ganado" / "perdido" si no se sabe la tanda),
 //            goles: {asad: 2, ibra: 1}, mvp: "asad", porConfirmar: true (marcador provisional)
 // JUGADORES  {id: "asad", nombre: "Asad"}. Opcional: dorsal: 56, posicion: "Portero", cargo: "Presidente".
+//            Opcional, foto: true: su cromo lleva la foto img/cromos/asad.webp (640 x 896); sin foto, lleva la camiseta.
 const DATOS = {
   ejemplo: false, // true muestra un aviso de que los datos no son reales
   equipo: { nombre: "SATALANA" },
@@ -120,8 +121,8 @@ const DATOS = {
   actuales: ["adam", "asad", "nassim", "munim", "ibra", "anas", "reda", "isma", "saife", "hamit", "mimet", "sohaib"],
   jugadores: [
     {id: "izan", nombre: "Izan", posicion: "Portero"},
-    {id: "asad", nombre: "Asad", dorsal: 56, posicion: "Central", cargo: "Presidente"},
-    {id: "nassim", nombre: "Nassim", dorsal: 10, posicion: "Mediocentro"},
+    {id: "asad", nombre: "Asad", dorsal: 56, posicion: "Central", cargo: "Presidente", foto: true},
+    {id: "nassim", nombre: "Nassim", dorsal: 10, posicion: "Mediocentro", foto: true},
     {id: "rubio", nombre: "Rubio"},
     {id: "chicho", nombre: "Chicho"},
     {id: "bili", nombre: "Bili"},
@@ -130,27 +131,27 @@ const DATOS = {
     {id: "susu", nombre: "Susu"},
     {id: "matesanz", nombre: "Matesanz"},
     {id: "alex-saiz", nombre: "Álex Saiz"},
-    {id: "sohaib", nombre: "Sohaib", dorsal: 7, posicion: "Defensa"},
+    {id: "sohaib", nombre: "Sohaib", dorsal: 7, posicion: "Defensa", foto: true},
     {id: "ayoub-elh", nombre: "Ayoub Elh"},
     {id: "mohitas", nombre: "Mohitas"},
-    {id: "adam", nombre: "Adam", dorsal: 99, posicion: "Portero"},
+    {id: "adam", nombre: "Adam", dorsal: 99, posicion: "Portero", foto: true},
     {id: "genderson", nombre: "Genderson"},
     {id: "adam-mt", nombre: "Adam MT"},
-    {id: "ibra", nombre: "Ibra", dorsal: 45, posicion: "Extremo"},
-    {id: "hamit", nombre: "Hamit", dorsal: 11, posicion: "Extremo"},
-    {id: "munim", nombre: "Munim", dorsal: 12, posicion: "Lateral"},
+    {id: "ibra", nombre: "Ibra", dorsal: 45, posicion: "Extremo", foto: true},
+    {id: "hamit", nombre: "Hamit", dorsal: 11, posicion: "Extremo", foto: true},
+    {id: "munim", nombre: "Munim", dorsal: 12, posicion: "Lateral", foto: true},
     {id: "omar", nombre: "Omar"},
-    {id: "anas", nombre: "Anas", dorsal: 9, posicion: "Delantero"},
+    {id: "anas", nombre: "Anas", dorsal: 9, posicion: "Delantero", foto: true},
     {id: "edy", nombre: "Edy"},
     {id: "iker", nombre: "Iker"},
     {id: "yago", nombre: "Yago"},
     {id: "ayoub-mn", nombre: "Ayoub Mn"},
-    {id: "reda", nombre: "Reda", dorsal: 42, posicion: "Extremo"},
-    {id: "saife", nombre: "Saife", dorsal: 6, posicion: "Mediocentro"},
-    {id: "junior", nombre: "Junior"},
+    {id: "reda", nombre: "Reda", dorsal: 42, posicion: "Extremo", foto: true},
+    {id: "saife", nombre: "Saife", dorsal: 6, posicion: "Mediocentro", foto: true},
+    {id: "junior", nombre: "Junior", foto: true},
     {id: "luchi", nombre: "Luchi"},
-    {id: "isma", nombre: "Isma", dorsal: 30, posicion: "Delantero"},
-    {id: "risco", nombre: "Risco"},
-    {id: "mimet", nombre: "Mimet", dorsal: 19, posicion: "Delantero"}
+    {id: "isma", nombre: "Isma", dorsal: 30, posicion: "Delantero", foto: true},
+    {id: "risco", nombre: "Risco", foto: true},
+    {id: "mimet", nombre: "Mimet", dorsal: 19, posicion: "Delantero", foto: true}
   ]
 };

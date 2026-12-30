@@ -35,7 +35,6 @@ const papel = j => j.cargo && j.posicion ? `${j.cargo} y ${j.posicion.toLowerCas
 // De la portería al ataque; sin posición, al final
 const LINEAS = ['Portero', 'Defensa', 'Central', 'Lateral', 'Mediocentro', 'Extremo', 'Delantero'];
 const linea = j => (LINEAS.indexOf(j.posicion) + 1) || 99;
-const enTorneos = n => plural(n, 'torneo', 'torneos');
 // Los antiguos llevan la primera camiseta, vista de frente; los actuales, la oficial de espaldas con nombre
 // y dorsal (o una estrella si no se sabe el dorsal)
 const camiseta = j => !j.activo ? `<svg viewBox="0 0 200 220" aria-hidden="true"${j.posicion === 'Portero' ? ' class="portero"' : ''}><use href="#antigua"/></svg>` : `<svg viewBox="0 0 200 220" aria-hidden="true"${j.posicion === 'Portero' ? ' class="portero"' : ''}><use href="#camiseta"/><text class="nom" x="100" y="72" text-anchor="middle" style="font-size:${Math.min(26, 185 / j.nombre.length)}px">${esc(j.nombre.toUpperCase())}</text>${j.dorsal != null ? `<text class="num" x="100" y="152" text-anchor="middle">${esc(j.dorsal)}</text>` : '<path class="estrella" d="m100 90 9 27h28l-23 17 9 27-23-17-23 17 9-27-23-17h28Z"/>'}</svg>`;
@@ -132,15 +131,39 @@ function pintarPlantilla() {
   document.querySelectorAll('#estado button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filtro));
   const lista = fichas.filter(j => (filtro === 'todos' || j.activo === (filtro === 'actuales')) && sinTildes(j.nombre).includes(q))
     .sort((a, b) => b.activo - a.activo || linea(a) - linea(b) || b.torneos - a.torneos);
-  $('#jugadores').innerHTML = lista.map((j, i) => `<button class="jug" style="--i:${Math.min(i, 11)}" data-j="${esc(j.id)}">${camiseta(j)}<b>${esc(j.nombre)}</b><small>${esc(papel(j) || (j.activo ? 'Jugador' : 'Antiguo'))}</small><em>${enTorneos(j.torneos)}</em></button>`).join('') || '<p>No hay ningún jugador con ese nombre en este grupo.</p>';
+  $('#jugadores').innerHTML = lista.map((j, i) => `<button class="jug" style="--i:${Math.min(i, 11)}" data-j="${esc(j.id)}">${cromo(j)}</button>`).join('') || '<p>No hay ningún jugador con ese nombre en este grupo.</p>';
+}
+// Cromo: por delante, foto (o camiseta) y totales; por detrás, el historial torneo a torneo
+const conDatos = (j, f) => j.hist.some(h => f(h.t));
+function cromo(j) {
+  const datos = [['Torneos', j.torneos], conDatos(j, conGoleadores) && ['Goles', j.goles], conDatos(j, conMvp) && ['MVP', j.mvp]].filter(Boolean);
+  if (datos.length < 3) datos.push(['Años', j.etapa.replace(/20(..) a 20/, '$1-')]);
+  return `<span class="cromo${j.foto ? '' : ' sinfoto'}">${j.foto ? `<img class="cara" src="img/cromos/${esc(j.id)}.webp" width="640" height="896" loading="lazy" alt="">` : camiseta(j)}
+    ${j.activo && j.dorsal != null ? `<span class="dorsal">${esc(j.dorsal)}</span>` : ''}<img class="sello" src="img/leon.webp" width="712" height="750" alt="">
+    <span class="placa"><b style="--largo:${Math.max(6, j.nombre.length)}">${esc(j.nombre)}</b><small>${esc(papel(j) || (j.activo ? 'Jugador' : 'Antiguo jugador'))}</small>
+    <span class="datos">${datos.map(([k, v]) => `<span><i>${esc(v)}</i> ${k}</span>`).join('')}</span></span><span class="brillo"></span></span>`;
+}
+function reverso(j) {
+  const goles = conDatos(j, conGoleadores), mvps = conDatos(j, conMvp), n = x => `<td>${x}</td>`;
+  const guion = j.hist.some(h => (goles && !conGoleadores(h.t)) || (mvps && !conMvp(h.t)));
+  return `<div class="cromo dorso"><h3 id="cromoNombre">${esc(j.nombre)}</h3><p>${j.activo ? 'En la plantilla actual' : 'Antiguo jugador'}, ${esc(j.etapa)}</p>
+    <table><thead><tr><th>Torneo</th>${goles ? '<th>Goles</th>' : ''}${mvps ? '<th>MVP</th>' : ''}</tr></thead><tbody>
+    ${j.hist.map(({ t, goles: g, mvp }) => `<tr><td>${esc(t.nombre.split(' - ').at(-1))}<small>${esc(anio(t))}, ${esc(resultado(t).toLowerCase())}</small></td>${goles ? n(conGoleadores(t) ? g : '–') : ''}${mvps ? n(conMvp(t) ? mvp : '–') : ''}</tr>`).join('')}
+    ${goles || mvps ? `<tr><th>Total</th>${goles ? `<th>${j.goles}</th>` : ''}${mvps ? `<th>${j.mvp}</th>` : ''}</tr>` : ''}</tbody></table>
+    <p class="pieCromo">${guion ? 'Un guion (–) indica que no tenemos ese dato. ' : ''}Cromo ${fichas.indexOf(j) + 1} de ${fichas.length}</p></div>`;
+}
+function girar(si) {
+  $('#album .giro').classList.toggle('vuelta', si);
+  const [frente, dorso] = $('#album .giro').children, v = $('#album .giro').classList.contains('vuelta');
+  frente.inert = v; dorso.inert = !v;
+  $('#girar').textContent = v ? 'Ver la foto' : 'Dar la vuelta';
 }
 function abrirFicha(id) {
-  const j = porId[id], con = j.goles || j.mvp;
-  $('#ficha').innerHTML = `<div class="cab">${camiseta(j)}<div><h3 id="fichaNombre">${esc(j.nombre)}</h3><p>${papel(j) ? `${esc(papel(j))}. ` : ''}${j.activo ? 'En la plantilla actual' : 'Antiguo jugador'}. ${enTorneos(j.torneos)}, ${esc(j.etapa)}.</p></div></div>
-    <table><thead><tr><th>Torneo</th>${con ? '<th>Goles</th><th>MVP</th>' : '<th>Resultado</th>'}</tr></thead><tbody>
-    ${j.hist.map(({ t, goles, mvp }) => `<tr><td>${esc(t.nombre)}<small>${esc(anio(t))}${con ? `, ${esc(resultado(t).toLowerCase())}` : ''}</small></td>${con ? [conGoleadores(t) ? goles : '–', conMvp(t) ? mvp : '–'].map(n => `<td>${n}</td>`).join('') : `<td>${esc(resultado(t))}</td>`}</tr>`).join('')}
-    ${con ? `<tr><th>Total</th><th>${j.goles}</th><th>${j.mvp}</th></tr>` : ''}</tbody></table>${con && j.hist.some(h => !conGoleadores(h.t) || !conMvp(h.t)) ? '<p class="nota">Un guion (–) indica que no tenemos ese dato del torneo.</p>' : ''}<button id="cerrar">Cerrar</button>`;
-  abrir();
+  const j = porId[id];
+  $('#album').innerHTML = `<div class="escena"><div class="giro"><div class="lado">${cromo(j)}</div><div class="lado atras">${reverso(j)}</div></div></div>
+    <div class="mandos"><button id="girar">Dar la vuelta</button><button id="guardar">Cerrar</button></div>`;
+  girar(false);
+  if (!$('#album').open) $('#album').showModal();
 }
 
 // Estadísticas
@@ -181,6 +204,8 @@ for (const [id, hay] of [['resultados', partidos.length], ['plantilla', jugadore
 document.addEventListener('click', e => {
   if (e.target.id === 'visor') return e.target.close();
   if (e.target.id === 'ficha' || e.target.id === 'cerrar') return $('#ficha').close();
+  if (e.target.id === 'album' || e.target.id === 'guardar') return $('#album').close();
+  if (e.target.id === 'girar' || e.target.closest('#album .giro')) return girar();
   const d = e.target.closest('button')?.dataset;
   if (!d) return;
   if (d.foto) verFoto(+d.foto);
@@ -247,11 +272,12 @@ if (raiz.classList.contains('mov')) {
 
   // Con ratón, las tarjetas y los carteles se inclinan hacia el puntero
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('pointermove', e => {
-    const c = e.target.closest('#recorrido > li, .percha, .jug');
+    const c = e.target.closest('#recorrido > li, .percha, .jug, .escena');
     document.querySelectorAll('[data-inclina]').forEach(x => { if (x !== c) { x.removeAttribute('data-inclina'); x.style.removeProperty('--rx'); x.style.removeProperty('--ry'); } });
     if (!c) return;
     const r = c.getBoundingClientRect();
     c.dataset.inclina = '';
+    c.style.setProperty('--px', `${(e.clientX - r.left) / r.width * 100}%`);
     c.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - .5) * 10}deg`);
     c.style.setProperty('--rx', `${(.5 - (e.clientY - r.top) / r.height) * 10}deg`);
   });

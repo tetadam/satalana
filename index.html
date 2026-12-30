@@ -6,7 +6,7 @@
 <link rel="icon" href="img/escudo-mini.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
-<link rel="stylesheet" href="estilos.css?v=e907626a">
+<link rel="stylesheet" href="estilos.css?v=7e2f6657">
 <script>
 // Movimiento solo si el visitante no ha pedido reducirlo; si algo falla, se enseña todo sin animar
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -70,7 +70,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </div></section>
 
 <section id="plantilla"><div class="ancho">
-  <h2>Quiénes han vestido la camiseta</h2>
+  <h2>Quiénes han vestido la camiseta</h2><p class="intro">Cada jugador tiene su cromo. Pulsa uno para verlo en grande y dale la vuelta.</p>
   <div class="filtros"><div role="group" aria-label="Filtrar jugadores" id="estado"><button data-f="actuales">Actuales</button><button data-f="antiguos">Antiguos</button><button data-f="todos">Todos</button></div>
   <input id="buscar" type="search" placeholder="Buscar jugador" aria-label="Buscar jugador"></div>
   <div id="jugadores"></div>
@@ -106,6 +106,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </main>
 <footer><div class="ancho"><strong data-equipo></strong><span>Hecha por tete (Adam)</span><a href="https://www.instagram.com/satalana.cf/">Instagram</a><a href="#inicio">Volver arriba</a></div></footer>
 <dialog id="ficha" aria-labelledby="fichaNombre"></dialog>
+<dialog id="album" aria-labelledby="cromoNombre"></dialog>
 <dialog id="visor" aria-label="Foto en grande"><img alt=""><p></p><div><button data-v="-1">Anterior</button><button data-v="0">Cerrar</button><button data-v="1">Siguiente</button></div></dialog>
-<script src="datos.js?v=b3c0a9f9"></script><script src="app.js?v=2aaf70e8"></script>
+<script src="datos.js?v=9c388caa"></script><script src="app.js?v=e3691be7"></script>
 </body></html>
